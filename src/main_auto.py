@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from convert_pdf_to_md import DEFAULT_INPUT_ROOT, run_conversion
 from create_schema import PROJECT_ROOT, run_schema_build
 from generate_json import run_generation
-from validar_json import run_validation
+from src.validate_json import run_validation
 
 
 def ensure_project_directories() -> None:
