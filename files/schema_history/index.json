@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "rules_version": "1.0",
+  "model": "gpt-5.6-terra",
+  "config_hash": "109e243eb54d6e3d3e2819621c102ef206c43f01b62f81662c923d287b6d3ae4",
+  "companies": [
+    {
+      "name": "Assist Card",
+      "fingerprint": "6e745bb5d2849d38c0759d3d0bc2082ebf421bac23fa0c3d6bb6a19e14d961fc"
+    },
+    {
+      "name": "Cardinal",
+      "fingerprint": "9786bdab0595306f806c0352dc61eb3f842d3a2d3dfaaea4be6c13c5ba1a620e"
+    },
+    {
+      "name": "Coris",
+      "fingerprint": "6b41c261d211bbff9010d6065c277556e38c2ab63be65a75199ed43a9b913aee"
+    },
+    {
+      "name": "Intermac",
+      "fingerprint": "1806d3f44149eb38395b8d51e556158c2fc2c1a03e794adb290267875149a9c9"
+    },
+    {
+      "name": "Interwelt",
+      "fingerprint": "1f85f54f08320fcbd2d4b4ba1207c68033e0a349fc7829b69200234f833d896f"
+    },
+    {
+      "name": "NOMA",
+      "fingerprint": "b228c6a795e58a766d3383f2ff089a77b1a6a93cf7a850865f761d023dafdd9b"
+    },
+    {
+      "name": "PAX",
+      "fingerprint": "89bfbbf4989df3633d99f6953847b5f0bb02e01deea79a31451858b9aca97f0a"
+    }
+  ],
+  "last_iteration": 7,
+  "schema_hash": "a71c3ad5b6a0f2dc82e43892290513ceff57639680f8e1ee907c223c80b9ff36",
+  "updated_at": "2026-08-16T03:58:41.178589+00:00"
+}

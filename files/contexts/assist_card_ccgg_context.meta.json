@@ -1,0 +1,15 @@
+{
+  "company": "Assist Card",
+  "source_hash": "44f273df2b86231acf19f0e5d252f19544c3297faeadbb9ceec3c8d7af256861",
+  "prompt_hash": "08065b051697be65b37b709569261e2f46210d74b7b2943fd48aa615b83067ca",
+  "config_hash": "2c37f3226c990f265db4033fcb3c2c32f5f8d8f8e207a3e1de7981c6641976e5",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "rules_version": "1.0",
+  "source_files": [
+    "files/markdown/Assist Card/CCGG/CCGG Assist Card.md"
+  ],
+  "source_characters": 234657,
+  "context_characters": 44696,
+  "updated_at": "2026-08-16T03:44:59.723746+00:00"
+}

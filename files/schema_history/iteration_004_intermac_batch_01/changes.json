@@ -1,0 +1,27 @@
+{
+  "company": "Intermac",
+  "batch": 1,
+  "model_changes": {
+    "company": "Intermac",
+    "summary": "Se agregaron campos para comparar la extensión de cobertura por hospitalización y la asistencia psicológica, ambos beneficios explícitamente relevantes en las condiciones y vouchers de Intermac.",
+    "added_fields": [
+      "validity.hospitalization_extension_days",
+      "coverages.psychological_assistance"
+    ],
+    "ignored_information": [
+      "Servicio concierge, transmisión de mensajes urgentes y línea de consulta 24 horas por ser servicios administrativos o de asistencia general sin límite comparable.",
+      "Incrementos tarifarios por edad, mínimos de venta, requisitos documentales, plazos de reembolso y textos legales por ser condiciones operativas o administrativas.",
+      "Seguimiento de viaje/crucero y orientación por extravío de documentos, reutilizables mediante campos existentes de asistencia y document_assistance.",
+      "Las modalidades, requisitos y exclusiones detalladas de cancelación, deportes, equipaje y coberturas médicas se representan mediante los campos existentes de scope, notes y key_exclusions."
+    ]
+  },
+  "accepted_added_fields": [
+    "validity.hospitalization_extension_days",
+    "coverages.psychological_assistance"
+  ],
+  "rejected_breaking_changes": [
+    ""
+  ],
+  "schema_field_count": 334,
+  "created_at": "2026-08-16T03:56:23.512142+00:00"
+}

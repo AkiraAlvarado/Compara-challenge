@@ -1,0 +1,535 @@
+{
+  "company": {
+    "name": "Intermac",
+    "brand": "Intermac",
+    "insurance_underwriter": ""
+  },
+  "product": {
+    "product_name": "CP - I30",
+    "product_variant": "Travel 30",
+    "policy_type": "Asistencia en viaje internacional",
+    "global_limit": 30000,
+    "global_currency": "EUR",
+    "alternate_global_limit": 0,
+    "alternate_global_currency": "",
+    "alternate_limit_region": ""
+  },
+  "eligibility": {
+    "minimum_age": 0,
+    "maximum_age": 85,
+    "age_limit_applies": true,
+    "eligible_traveler_type": "Turismo, negocios o estudios",
+    "eligibility_notes": [
+      "Límite de edad indicado en voucher: 75/85.",
+      "No válido para ciudadanos estadounidenses o personas con doble ciudadanía estadounidense."
+    ]
+  },
+  "validity": {
+    "annual_multi_trip": false,
+    "long_stay": false,
+    "maximum_consecutive_trip_days": 25,
+    "maximum_total_travel_days": 25,
+    "coverage_starts_with_trip": true,
+    "coverage_ends_on_return_home": true,
+    "medical_waiting_period_hours": 0,
+    "validity_notes": [
+      "Vigencia general: del 12/08/2024 al 05/09/2024.",
+      "La cobertura de cancelación inicia en la fecha de compra y termina antes del inicio del viaje.",
+      "Mínimo de días de venta: 3."
+    ],
+    "hospitalization_extension_days": 7,
+    "covid_waiting_period_days": 14
+  },
+  "territory": {
+    "coverage_area": "Internacional; destino Europa y Mediterráneo",
+    "residence_country_covered": false,
+    "issuance_country_covered": false,
+    "minimum_distance_from_residence_km": 0,
+    "reimbursement_only_without_network": true,
+    "excluded_territories": [
+      "País de residencia habitual",
+      "País de emisión del plan"
+    ],
+    "territory_notes": [
+      "El voucher indica cobertura geográfica internacional."
+    ]
+  },
+  "assistance_contact": {
+    "mobile_app_available": false,
+    "telemedicine_available": false,
+    "whatsapp": "+1 305 306 1064",
+    "phone_numbers": [
+      "+54 11 7700 3272",
+      "+61 283 171 391",
+      "+55 21 3195 0968",
+      "+34 91 060 2980",
+      "+1 786 288 0108"
+    ],
+    "support_website": "https://www.intermacseguros.com/es2/condiciones-generales/Condiciones-Generales-es.pdf"
+  },
+  "policy_conditions": {
+    "prior_authorization_required": true,
+    "emergency_notification_hours": 24,
+    "non_accumulation_of_limits": true,
+    "family_limits_shared": false,
+    "key_exclusions": [
+      "Gastos o tratamientos no autorizados previamente por INTERMAC.",
+      "Enfermedades crónicas, recurrentes o preexistentes, salvo la cobertura expresamente contratada.",
+      "Actividades profesionales, competencias deportivas y deportes no expresamente cubiertos.",
+      "El extravío de equipaje opera como compensación complementaria a la indemnización del transportista."
+    ]
+  },
+  "coverages": {
+    "accident_medical": {
+      "included": true,
+      "limit": 30000,
+      "currency": "EUR",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Asistencia médica de emergencia por accidente durante el viaje, sujeta a autorización previa.",
+      "notes": [
+        "Se limita a cuadros agudos, súbitos, imprevisibles y no excluidos."
+      ]
+    },
+    "illness_medical": {
+      "included": true,
+      "limit": 30000,
+      "currency": "EUR",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Asistencia médica de emergencia por enfermedad aguda no preexistente durante el viaje.",
+      "notes": [
+        "Requiere autorización previa de INTERMAC."
+      ]
+    },
+    "preexisting_conditions": {
+      "included": true,
+      "limit": 300,
+      "currency": "EUR",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Atención médica primaria de episodios agudos o descompensaciones de enfermedades preexistentes.",
+      "notes": [
+        "La cobertura figura expresamente en el voucher.",
+        "Sujeta a las condiciones y exclusiones aplicables a preexistencias."
+      ]
+    },
+    "outpatient_medication": {
+      "included": true,
+      "limit": 200,
+      "currency": "EUR",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Medicamentos ambulatorios recetados por el médico tratante de INTERMAC.",
+      "notes": [
+        "Las prescripciones para recuperación inicial se autorizan por un máximo de 30 días de tratamiento."
+      ]
+    },
+    "emergency_dental": {
+      "included": true,
+      "limit": 300,
+      "currency": "USD",
+      "per_tooth_limit": 300,
+      "per_tooth_currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Tratamiento de urgencia por trauma, accidente o infección, limitado al dolor y/o extracción de la pieza afectada.",
+      "notes": [
+        "El voucher establece un límite de USD 300; prevalece sobre el límite general de las CCGG."
+      ]
+    },
+    "prosthetics_orthotics": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "sports_medical": {
+      "included": true,
+      "limit": 200,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Accidentes derivados de práctica amateur y recreativa de deportes incluidos.",
+      "notes": [
+        "No cubre práctica profesional, competencias ni premiaciones."
+      ]
+    },
+    "pregnancy_complications": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "maximum_pregnancy_week": 0,
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "La cobertura de embarazo requiere contratación adicional y no figura en el voucher."
+      ],
+      "minimum_pregnancy_week": 0,
+      "minimum_age": 0,
+      "maximum_age": 0
+    },
+    "medical_transport": {
+      "included": true,
+      "limit": 600,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Traslado sanitario autorizado por INTERMAC.",
+      "notes": [
+        "El límite figura conjuntamente con traslado y repatriación sanitaria."
+      ]
+    },
+    "medical_repatriation": {
+      "included": true,
+      "limit": 600,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Repatriación sanitaria autorizada al país de residencia habitual.",
+      "notes": [
+        "El límite figura conjuntamente con traslado sanitario."
+      ]
+    },
+    "companion_support": {
+      "included": false,
+      "travel_limit": 0,
+      "travel_currency": "",
+      "accommodation_daily_limit": 0,
+      "accommodation_total_limit": 0,
+      "accommodation_currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ],
+      "accommodation_maximum_days": 0
+    },
+    "return_travel_change": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "forced_rest_accommodation": {
+      "included": true,
+      "daily_limit": 0,
+      "total_limit": 350,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Gastos de hotel por convalecencia tras hospitalización.",
+      "notes": [
+        "Requiere hospitalización mínima de 5 días y reposo forzoso indicado por médicos de INTERMAC.",
+        "Máximo 10 días según CCGG."
+      ]
+    },
+    "flight_delay": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "trigger_hours": 6,
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "funeral_repatriation": {
+      "included": true,
+      "limit": 600,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Repatriación funeraria por fallecimiento durante la vigencia debido a un evento no excluido.",
+      "notes": [
+        "Incluye transporte del cuerpo o cenizas al país de residencia habitual, conforme a las CCGG."
+      ]
+    },
+    "baggage_delay": {
+      "included": false,
+      "payment_per_interval": 0,
+      "total_limit": 0,
+      "currency": "",
+      "trigger_hours": 6,
+      "payment_interval_hours": 0,
+      "scope": "",
+      "notes": [
+        "El voucher solo indica asistencia en caso de extravío de documentos y/o equipaje, sin límite específico de demora."
+      ]
+    },
+    "baggage_loss": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "per_kg_limit": 0,
+      "per_kg_currency": "",
+      "supplementary_to_carrier": true,
+      "scope": "Asistencia en caso de extravío de equipaje facturado, como compensación complementaria a la aerolínea.",
+      "notes": [
+        "El voucher no especifica límite monetario.",
+        "Requiere aviso a la aerolínea y a INTERMAC antes de abandonar el aeropuerto."
+      ]
+    },
+    "legal_assistance": {
+      "included": true,
+      "limit": 300,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Asistencia legal por accidente de tránsito.",
+      "notes": [
+        "Cubre honorarios dentro del límite contratado."
+      ]
+    },
+    "bail_advance": {
+      "included": true,
+      "limit": 300,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Transferencia de fondos para fianza legal, con depósito previo de la familia.",
+      "notes": [
+        "INTERMAC gestiona la transferencia y no asume el monto depositado."
+      ]
+    },
+    "document_assistance": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Orientación y asistencia en caso de extravío de documentación.",
+      "notes": [
+        "El voucher indica la cobertura como incluida, sin límite monetario."
+      ]
+    },
+    "accidental_death": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "La muerte accidental en transporte público solo está cubierta si figura expresamente en el plan; no figura en este voucher."
+      ]
+    },
+    "permanent_disability": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "trip_cancellation_interruption": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "El voucher menciona vigencia de cancelación, pero no informa un límite ni confirma la contratación de la cobertura."
+      ],
+      "maximum_event_limit": 0,
+      "maximum_event_currency": ""
+    },
+    "covid_trip_disruption": {
+      "included": false,
+      "cancellation_limit": 0,
+      "return_change_limit": 0,
+      "companion_travel_limit": 0,
+      "companion_accommodation_total_limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "covid_medical": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "baggage_damage": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "emergency_fund_transfer": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "scope": "Transferencia de fondos para fianza legal, con depósito previo.",
+      "notes": [
+        "El voucher informa el beneficio como transferencia de fondos para fianza legal por USD 300."
+      ]
+    },
+    "laptop_rental": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "commercial_document_translation": {
+      "included": false,
+      "word_limit": 0,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "emergency_return_home": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "executive_replacement": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ],
+      "maximum_days": 0
+    },
+    "minor_accompaniment": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "cruise_medical": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "protected_bag": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "minimum_age": 0,
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "electronics_theft": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "minimum_age": 0,
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "psychological_assistance": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "covid_quarantine_accommodation": {
+      "included": false,
+      "daily_limit": 0,
+      "total_limit": 0,
+      "currency": "",
+      "alternate_daily_limit": 0,
+      "alternate_total_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "maximum_days": 0,
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "medical_second_opinion": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "administrative_repatriation": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "cruise_continuation": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    },
+    "missed_connection": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No figura como cobertura contratada."
+      ]
+    }
+  }
+}

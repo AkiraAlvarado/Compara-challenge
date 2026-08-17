@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "products": {
+    "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 - Multiviaje Anual 30 días.md": {
+      "status": "valid",
+      "source": "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 - Multiviaje Anual 30 días.md",
+      "output": "products/Assist Card/assist_card_ac_60_multiviaje_anual_30_días.json",
+      "fingerprint": "65e501c519dee09b852a8d5e25e3de091b8472e7062a2d93b7e4c824dbc491da",
+      "estimated_input_tokens": 21475,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:37.098844+00:00"
+    },
+    "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 Especial.md": {
+      "status": "valid",
+      "source": "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 Especial.md",
+      "output": "products/Assist Card/assist_card_ac_60_especial.json",
+      "fingerprint": "fc1c9ee856fd856598019c44271274dd087f1f6439d47030f7e71da7a7c88721",
+      "estimated_input_tokens": 18343,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:37.101603+00:00"
+    },
+    "files/markdown/Assist Card/Vouchers/Assist Card - AC 35 Especial.md": {
+      "status": "valid",
+      "source": "files/markdown/Assist Card/Vouchers/Assist Card - AC 35 Especial.md",
+      "output": "products/Assist Card/assist_card_ac_35_especial.json",
+      "fingerprint": "477361bcad172ed64bf0702103ad2c2c79af8c5e08b3ebad2d434e934d7ce92f",
+      "estimated_input_tokens": 17909,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:37.280587+00:00"
+    },
+    "files/markdown/Assist Card/Vouchers/Assist Card - AC 150 Larga Estadía.md": {
+      "status": "valid",
+      "source": "files/markdown/Assist Card/Vouchers/Assist Card - AC 150 Larga Estadía.md",
+      "output": "products/Assist Card/assist_card_ac_150_larga_estadía.json",
+      "fingerprint": "b62aae1022d4ef32fd304e60258bf219937f6f5598d78127b38ccca59e9ab022",
+      "estimated_input_tokens": 18235,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:37.672973+00:00"
+    },
+    "files/markdown/Assist Card/Vouchers/Assist Card - AC 1 MILLON.md": {
+      "status": "valid",
+      "source": "files/markdown/Assist Card/Vouchers/Assist Card - AC 1 MILLON.md",
+      "output": "products/Assist Card/assist_card_ac_1_millon.json",
+      "fingerprint": "2185c20999eedc6a87f5b741d978d7b98834ad9dd9155fab93ab07bf9d18482a",
+      "estimated_input_tokens": 18766,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:38.067878+00:00"
+    },
+    "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 Receptivo.md": {
+      "status": "valid",
+      "source": "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 Receptivo.md",
+      "output": "products/Assist Card/assist_card_ac_60_receptivo.json",
+      "fingerprint": "f3cca001ac0038440accbe3f2d0c3917a7a825ba9c78eb92f68ab4444597ad04",
+      "estimated_input_tokens": 17652,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:51.080330+00:00"
+    },
+    "files/markdown/Cardinal/Vouchers/Cardinal - Europa y El Mundo.md": {
+      "status": "valid",
+      "source": "files/markdown/Cardinal/Vouchers/Cardinal - Europa y El Mundo.md",
+      "output": "products/Cardinal/cardinal_europa_y_el_mundo.json",
+      "fingerprint": "650f07cd646f9526903bca2cd4b3648322046e1a630e4d4d70a75731b74d0ea1",
+      "estimated_input_tokens": 19281,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:51.756089+00:00"
+    },
+    "files/markdown/Cardinal/Vouchers/Cardinal - Europa y El Mundo Full.md": {
+      "status": "valid",
+      "source": "files/markdown/Cardinal/Vouchers/Cardinal - Europa y El Mundo Full.md",
+      "output": "products/Cardinal/cardinal_europa_y_el_mundo_full.json",
+      "fingerprint": "bd066ce503fd245ffc2ec4c552b79784f4c788c80cc3a8ffc33919ca8046a735",
+      "estimated_input_tokens": 19349,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:52.040774+00:00"
+    },
+    "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 Larga Estadia.md": {
+      "status": "valid",
+      "source": "files/markdown/Assist Card/Vouchers/Assist Card - AC 60 Larga Estadia.md",
+      "output": "products/Assist Card/assist_card_ac_60_larga_estadia.json",
+      "fingerprint": "75de42fc9afe524685e6f2da517e0c2230f7359e4bda2904ea0dc18b106af479",
+      "estimated_input_tokens": 18126,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:52.794231+00:00"
+    },
+    "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 17.md": {
+      "status": "valid",
+      "source": "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 17.md",
+      "output": "products/Cardinal/cardinal_internacional_17.json",
+      "fingerprint": "23686d1c872049b549f825ba78bf5bae18aa64604230172b9815b5dccc5cb797",
+      "estimated_input_tokens": 19387,
+      "repairs": 0,
+      "processed_at": "2026-08-16T03:59:54.669514+00:00"
+    },
+    "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 50.md": {
+      "status": "valid",
+      "source": "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 50.md",
+      "output": "products/Cardinal/cardinal_internacional_50.json",
+      "fingerprint": "3c7d41ba5e310bb919f03e23d34a1fb082c3fa10edb385bbd1a3c77cc00fbd6e",
+      "estimated_input_tokens": 19357,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:06.839882+00:00"
+    },
+    "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 70.md": {
+      "status": "valid",
+      "source": "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 70.md",
+      "output": "products/Cardinal/cardinal_internacional_70.json",
+      "fingerprint": "9e498d252f3ec6650e94feaca726ada72caa1ec68b95872e2f03ad52c7c560ff",
+      "estimated_input_tokens": 19305,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:06.841119+00:00"
+    },
+    "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 25.md": {
+      "status": "valid",
+      "source": "files/markdown/Cardinal/Vouchers/Cardinal - Internacional 25.md",
+      "output": "products/Cardinal/cardinal_internacional_25.json",
+      "fingerprint": "88719d03a14a1031a83d13c3654fbf2c0a5a9679875e338a57030ba7347fec78",
+      "estimated_input_tokens": 19178,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:07.304732+00:00"
+    },
+    "files/markdown/Coris/Vouchers/Coris - Business.md": {
+      "status": "valid",
+      "source": "files/markdown/Coris/Vouchers/Coris - Business.md",
+      "output": "products/Coris/coris_business.json",
+      "fingerprint": "2615f3458ebe0f67a1695db9bd1eb7ff3c83d01c13dd24592c223d10d9fccb42",
+      "estimated_input_tokens": 14120,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:10.674479+00:00"
+    },
+    "files/markdown/Coris/Vouchers/Coris - Diamond Plus.md": {
+      "status": "valid",
+      "source": "files/markdown/Coris/Vouchers/Coris - Diamond Plus.md",
+      "output": "products/Coris/coris_diamond_plus.json",
+      "fingerprint": "53c53e92b2ba9a958722e6a8bd3d15770882d5e833c26a2601c96f1bdf2018cf",
+      "estimated_input_tokens": 13879,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:12.252843+00:00"
+    },
+    "files/markdown/Coris/Vouchers/Coris - PLAN GLOBAL.md": {
+      "status": "valid",
+      "source": "files/markdown/Coris/Vouchers/Coris - PLAN GLOBAL.md",
+      "output": "products/Coris/coris_plan_global.json",
+      "fingerprint": "5934ef6b0fe812453adca0ab8332a6a7c3cd89da007bed2d7706e7bd2f939a82",
+      "estimated_input_tokens": 14120,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:24.070007+00:00"
+    },
+    "files/markdown/Coris/Vouchers/Coris - Sudamérica y Mundo.md": {
+      "status": "valid",
+      "source": "files/markdown/Coris/Vouchers/Coris - Sudamérica y Mundo.md",
+      "output": "products/Coris/coris_sudamérica_y_mundo.json",
+      "fingerprint": "fcafaec0a3160b8e4afae06f63ea31e64cb668ed42bc0d1b5d4a4bc2637c057b",
+      "estimated_input_tokens": 13682,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:24.731745+00:00"
+    },
+    "files/markdown/Coris/Vouchers/Coris - Gold Plus.md": {
+      "status": "valid",
+      "source": "files/markdown/Coris/Vouchers/Coris - Gold Plus.md",
+      "output": "products/Coris/coris_gold_plus.json",
+      "fingerprint": "159d8e44a5e7933e9197d43469e922fb69309d1bba4b92d88a733a2ebff365fd",
+      "estimated_input_tokens": 13838,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:24.732515+00:00"
+    },
+    "files/markdown/Coris/Vouchers/Coris - Silver Compara.md": {
+      "status": "valid",
+      "source": "files/markdown/Coris/Vouchers/Coris - Silver Compara.md",
+      "output": "products/Coris/coris_silver_compara.json",
+      "fingerprint": "ca6cb4d2b281e50adf4344c6fa8a59e073f385a434e18a9a09a71c0c2f6f01d4",
+      "estimated_input_tokens": 13592,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:25.816036+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Blue Long Stay.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Blue Long Stay.md",
+      "output": "products/Intermac/intermac_blue_long_stay.json",
+      "fingerprint": "b0139547d16ccb9315f81f5d3fd69d9ec1a9a1b3392fadb00d08e6e0f7278641",
+      "estimated_input_tokens": 15434,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:30.803646+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Básico ComparaOnline.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Básico ComparaOnline.md",
+      "output": "products/Intermac/intermac_básico_comparaonline.json",
+      "fingerprint": "1debd3370038132879e9770e61031555906e9f8a26203b1215edc5b61d464cf5",
+      "estimated_input_tokens": 14690,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:41.201840+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Euromundo Plus.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Euromundo Plus.md",
+      "output": "products/Intermac/intermac_euromundo_plus.json",
+      "fingerprint": "682fdd57b21f6a73e9ff4e610bda629af1b4f0a127ea97f6153e387880c9c694",
+      "estimated_input_tokens": 14687,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:42.329217+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Silver Long Stay.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Silver Long Stay.md",
+      "output": "products/Intermac/intermac_silver_long_stay.json",
+      "fingerprint": "800b20791ed3c311843fb662aae88a8e12f0a52322ef33763647c0a04abd9531",
+      "estimated_input_tokens": 15125,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:43.783180+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Green Long Stay.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Green Long Stay.md",
+      "output": "products/Intermac/intermac_green_long_stay.json",
+      "fingerprint": "1cdc6da8ebb3927cb180a47a329f4a5ba8f2946f492663e647da4689c4c5995b",
+      "estimated_input_tokens": 15620,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:43.924155+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Travel 18.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Travel 18.md",
+      "output": "products/Intermac/intermac_travel_18.json",
+      "fingerprint": "53b2a9a9dd8ea21fc1f8b70fad5004d9f1487ade0ac46c25e1364ac00fcf6b1d",
+      "estimated_input_tokens": 14055,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:47.610269+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Travel 25.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Travel 25.md",
+      "output": "products/Intermac/intermac_travel_25.json",
+      "fingerprint": "d2ea07be5fcc2656c642024d864b0d6e103d73949f12392594ace220dcf970ee",
+      "estimated_input_tokens": 13153,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:57.452538+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Travel 30.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Travel 30.md",
+      "output": "products/Intermac/intermac_travel_30.json",
+      "fingerprint": "3145972c61c56a1ba9b9d1de0b6a8af6b09154326ebc07e787f3dfcc9ac89b10",
+      "estimated_input_tokens": 13150,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:57.950310+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Turistico Master Plus.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Turistico Master Plus.md",
+      "output": "products/Intermac/intermac_turistico_master_plus.json",
+      "fingerprint": "9a6d3e98aa4e75b0d995b7359bca98126aeb882fb2c4b3aa5fb318efab554469",
+      "estimated_input_tokens": 14647,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:00:59.764387+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Turistico Master.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Turistico Master.md",
+      "output": "products/Intermac/intermac_turistico_master.json",
+      "fingerprint": "9b4022c0d151e0bfea88c354532be766b73828f60c978f1dba1bb7aa71621b0c",
+      "estimated_input_tokens": 14980,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:00.608266+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Turístico Plus.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Turístico Plus.md",
+      "output": "products/Intermac/intermac_turístico_plus.json",
+      "fingerprint": "40e3d773394ee1a822fb1a1c513d7ad72e73975d61dd5f1f1af1153464b9bfc0",
+      "estimated_input_tokens": 14682,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:05.341847+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Aventura 17.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Aventura 17.md",
+      "output": "products/Interwelt/interwelt_aventura_17.json",
+      "fingerprint": "495a6a7a9bda3172300c0cca834e83859169f96a24a87b162c35c9aff161d7c1",
+      "estimated_input_tokens": 22976,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:12.109797+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Estelar Europa.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Estelar Europa.md",
+      "output": "products/Interwelt/interwelt_estelar_europa.json",
+      "fingerprint": "7527a3706ca19fb06549148dfe566caad79b5bd51b37ea60d95c884de4deb139",
+      "estimated_input_tokens": 22997,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:15.533404+00:00"
+    },
+    "files/markdown/Intermac/Vouchers/Intermac - Turístico.md": {
+      "status": "valid",
+      "source": "files/markdown/Intermac/Vouchers/Intermac - Turístico.md",
+      "output": "products/Intermac/intermac_turístico.json",
+      "fingerprint": "e07dcbe5cfcc36121788a269806e7b001d10d3230798ee73cd8ea83990ef6e16",
+      "estimated_input_tokens": 14630,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:16.015542+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Entre Mundos.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Entre Mundos.md",
+      "output": "products/Interwelt/interwelt_entre_mundos.json",
+      "fingerprint": "3f9a32e1ae5252437ef322d0e1a046ff4c468d8a448154d814263d1f2121b0c0",
+      "estimated_input_tokens": 22977,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:16.963790+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Intercontinental.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Intercontinental.md",
+      "output": "products/Interwelt/interwelt_intercontinental.json",
+      "fingerprint": "23b63325ac8f63154de727ed329bc7ca21510bad714134c63a378a15b1f73097",
+      "estimated_input_tokens": 23292,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:21.461079+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Long Trip Basic.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Long Trip Basic.md",
+      "output": "products/Interwelt/interwelt_long_trip_basic.json",
+      "fingerprint": "4dcbd4e54219f9754dae261a1bfbc2ab15a673733711d588ae1824ac61e00cbf",
+      "estimated_input_tokens": 23870,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:32.581879+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Mundial.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Mundial.md",
+      "output": "products/Interwelt/interwelt_mundial.json",
+      "fingerprint": "ebcc9c675bcf45571f05626619b711064a9934e2e85b8667313c520e97954094",
+      "estimated_input_tokens": 23019,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:33.178223+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Somos Europa.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Somos Europa.md",
+      "output": "products/Interwelt/interwelt_somos_europa.json",
+      "fingerprint": "ea626435217c6d5a9973b4ab95aba03e6d732e1251b43295e83564f8b7eea652",
+      "estimated_input_tokens": 23126,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:33.240826+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 15K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 15K.md",
+      "output": "products/NOMA/noma_noma_15k.json",
+      "fingerprint": "ae6c747e4590554ce7d34e9679b52547430fd11e9e24368f2e9acf0ee3db3165",
+      "estimated_input_tokens": 18245,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:36.222747+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 25K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 25K.md",
+      "output": "products/NOMA/noma_noma_25k.json",
+      "fingerprint": "b896df0cd4ae523f2f93f0c276b7aa05ff9e2af455006e26552f73629e03e1db",
+      "estimated_input_tokens": 18231,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:47.840588+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 20K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 20K.md",
+      "output": "products/NOMA/noma_noma_20k.json",
+      "fingerprint": "7ffae27fe763e450ac242fc09e171c0160b7ea09cef3c64142c6dea233d92d42",
+      "estimated_input_tokens": 18215,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:48.609450+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 35K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 35K.md",
+      "output": "products/NOMA/noma_noma_35k.json",
+      "fingerprint": "148b47bfab86ce81f1548409228866ae77dea9f03de40a33898bce60496c5b65",
+      "estimated_input_tokens": 18278,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:49.526231+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 50K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 50K.md",
+      "output": "products/NOMA/noma_noma_50k.json",
+      "fingerprint": "b669c4b447d078a33dd256f9914104750a0ccf81bb258596777d2497aa77ab54",
+      "estimated_input_tokens": 18220,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:01:53.014246+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 57K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 57K.md",
+      "output": "products/NOMA/noma_noma_57k.json",
+      "fingerprint": "972043e44f0f9bdb8befb31b94d8a26c1e358583cc5cf3df235ee29587b66583",
+      "estimated_input_tokens": 18229,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:03.283445+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 55K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 55K.md",
+      "output": "products/NOMA/noma_noma_55k.json",
+      "fingerprint": "63448be66805ac5ddc803c6ed37463780c75e7c4a82afd1e6ffb654543fffce7",
+      "estimated_input_tokens": 18198,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:04.808684+00:00"
+    },
+    "files/markdown/NOMA/Vouchers/Noma - Noma 90K.md": {
+      "status": "valid",
+      "source": "files/markdown/NOMA/Vouchers/Noma - Noma 90K.md",
+      "output": "products/NOMA/noma_noma_90k.json",
+      "fingerprint": "1558ba7aa4b87517c4b095ef94d0c7c55f0fcc7582b57f6606b3a16e37b5f508",
+      "estimated_input_tokens": 18198,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:05.982897+00:00"
+    },
+    "files/markdown/PAX/Vouchers/PAX - Basic.md": {
+      "status": "valid",
+      "source": "files/markdown/PAX/Vouchers/PAX - Basic.md",
+      "output": "products/PAX/pax_basic.json",
+      "fingerprint": "ac2fed75a793cc07d468827493b499d85cd93e629475213cc32fee8a215bdf75",
+      "estimated_input_tokens": 19855,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:10.884583+00:00"
+    },
+    "files/markdown/PAX/Vouchers/PAX - Light Senior.md": {
+      "status": "valid",
+      "source": "files/markdown/PAX/Vouchers/PAX - Light Senior.md",
+      "output": "products/PAX/pax_light_senior.json",
+      "fingerprint": "348d4f2ea3d0cf3ef51fe4de24ac7f5f31608be8dd12171ab344d70068e57ab2",
+      "estimated_input_tokens": 17272,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:22.416694+00:00"
+    },
+    "files/markdown/PAX/Vouchers/PAX - Classy.md": {
+      "status": "valid",
+      "source": "files/markdown/PAX/Vouchers/PAX - Classy.md",
+      "output": "products/PAX/pax_classy.json",
+      "fingerprint": "1b9c200a34d73bb586916d5b2c15fce1d0c0f681d20ca0bb3c3ca4010c1040a6",
+      "estimated_input_tokens": 19939,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:22.599073+00:00"
+    },
+    "files/markdown/PAX/Vouchers/PAX - Classy Plus.md": {
+      "status": "valid",
+      "source": "files/markdown/PAX/Vouchers/PAX - Classy Plus.md",
+      "output": "products/PAX/pax_classy_plus.json",
+      "fingerprint": "5ae0bf41d7ea743066969e74b7b5dbd4201a4398240970bbff97a64c8d2d354f",
+      "estimated_input_tokens": 17432,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:25.705961+00:00"
+    },
+    "files/markdown/PAX/Vouchers/PAX - Light.md": {
+      "status": "valid",
+      "source": "files/markdown/PAX/Vouchers/PAX - Light.md",
+      "output": "products/PAX/pax_light.json",
+      "fingerprint": "7ed095769ebbdfab8521b2963a8958ddd521ac5b4fc0ec8a3323781fd861f603",
+      "estimated_input_tokens": 17286,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:26.345207+00:00"
+    },
+    "files/markdown/Interwelt/Vouchers/Interwelt - Intermundo.md": {
+      "status": "valid",
+      "source": "files/markdown/Interwelt/Vouchers/Interwelt - Intermundo.md",
+      "output": "products/Interwelt/interwelt_intermundo.json",
+      "fingerprint": "3195ed2966e3e29dc987bc72603fbfaf23a63fd6317bd39d0f28b0d571d3adb1",
+      "estimated_input_tokens": 23266,
+      "repairs": 0,
+      "processed_at": "2026-08-16T04:02:43.440129+00:00"
+    }
+  },
+  "updated_at": "2026-08-16T04:02:43.443997+00:00",
+  "model": "gpt-5.6-luna"
+}

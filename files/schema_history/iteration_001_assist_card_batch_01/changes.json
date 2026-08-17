@@ -1,0 +1,39 @@
+{
+  "company": "Assist Card",
+  "batch": 1,
+  "model_changes": {
+    "company": "Assist Card",
+    "summary": "Esquema inicial para un producto individual de asistencia al viajero, basado en CCGG y vouchers de Assist Card.",
+    "added_fields": [
+      "company",
+      "product",
+      "eligibility",
+      "validity",
+      "territory",
+      "assistance_contact",
+      "policy_conditions",
+      "coverages"
+    ],
+    "ignored_information": [
+      "Datos personales, números de voucher y documentos de viajeros",
+      "Datos administrativos de agencias y fechas de emisión",
+      "Textos legales completos, requisitos documentales detallados y cláusulas repetitivas",
+      "Listados extensos de exclusiones, países y actividades excluidas"
+    ]
+  },
+  "accepted_added_fields": [
+    "assistance_contact",
+    "company",
+    "coverages",
+    "eligibility",
+    "policy_conditions",
+    "product",
+    "territory",
+    "validity"
+  ],
+  "rejected_breaking_changes": [
+    ""
+  ],
+  "schema_field_count": 262,
+  "created_at": "2026-08-16T03:54:15.749977+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "company": "Cardinal",
+  "batch": 1,
+  "model_changes": {
+    "company": "Cardinal Assistance",
+    "summary": "Se agregaron coberturas independientes para beneficios cuantificables de Cardinal que no podían representarse correctamente en los campos vigentes. Se reutilizaron los campos existentes para gastos médicos, preexistencias, embarazo, transporte y repatriación médica, hotel por convalecencia, acompañantes, demora y pérdida de equipaje, asistencia documental, asistencia legal, fianza y cancelación.",
+    "added_fields": [
+      "coverages.covid_medical",
+      "coverages.baggage_damage",
+      "coverages.emergency_fund_transfer",
+      "coverages.laptop_rental",
+      "coverages.commercial_document_translation",
+      "coverages.emergency_return_home",
+      "coverages.executive_replacement"
+    ],
+    "ignored_information": [
+      "Datos personales, fechas, domicilio, destino, agencia emisora, enlaces de voucher y teléfonos particulares.",
+      "Procedimientos operativos, requisitos documentales, plazos de aviso, reglas de reembolso, anulación, subrogación y textos legales.",
+      "Prestaciones médicas generales incluidas sin sublímite independiente, representables mediante el alcance y notas de las coberturas médicas existentes.",
+      "Localización de equipaje, líneas de consulta, transmisión de mensajes, garantía de viaje de regreso y asistencia a menores, por ser prestaciones sin límite independiente que pueden consignarse en notes o scope.",
+      "Trip delay marítimo, asistencia al vehículo, asistencia al hogar y seguros opcionales no incluidos en los vouchers del lote."
+    ]
+  },
+  "accepted_added_fields": [
+    "coverages.covid_medical",
+    "coverages.baggage_damage",
+    "coverages.emergency_fund_transfer",
+    "coverages.laptop_rental",
+    "coverages.commercial_document_translation",
+    "coverages.emergency_return_home",
+    "coverages.executive_replacement"
+  ],
+  "rejected_breaking_changes": [
+    ""
+  ],
+  "schema_field_count": 307,
+  "created_at": "2026-08-16T03:55:03.970511+00:00"
+}

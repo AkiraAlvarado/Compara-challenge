@@ -1,0 +1,433 @@
+{
+  "generated_at": "2026-08-16T04:05:25.132073+00:00",
+  "schema": "schemas/schema_final.json",
+  "total_products": 52,
+  "valid_products": 52,
+  "invalid_products": 0,
+  "expected_vouchers": 52,
+  "missing_products": [
+    ""
+  ],
+  "unexpected_products": [
+    ""
+  ],
+  "all_valid": true,
+  "products": [
+    {
+      "product": "products/Assist Card/assist_card_ac_150_larga_estadía.json",
+      "status": "valid",
+      "size_bytes": 16732,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Assist Card/assist_card_ac_1_millon.json",
+      "status": "valid",
+      "size_bytes": 18422,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Assist Card/assist_card_ac_35_especial.json",
+      "status": "valid",
+      "size_bytes": 16791,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Assist Card/assist_card_ac_60_especial.json",
+      "status": "valid",
+      "size_bytes": 17203,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Assist Card/assist_card_ac_60_larga_estadia.json",
+      "status": "valid",
+      "size_bytes": 17109,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Assist Card/assist_card_ac_60_multiviaje_anual_30_días.json",
+      "status": "valid",
+      "size_bytes": 16514,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Assist Card/assist_card_ac_60_receptivo.json",
+      "status": "valid",
+      "size_bytes": 14954,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Cardinal/cardinal_europa_y_el_mundo.json",
+      "status": "valid",
+      "size_bytes": 15646,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Cardinal/cardinal_europa_y_el_mundo_full.json",
+      "status": "valid",
+      "size_bytes": 15776,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Cardinal/cardinal_internacional_17.json",
+      "status": "valid",
+      "size_bytes": 16987,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Cardinal/cardinal_internacional_25.json",
+      "status": "valid",
+      "size_bytes": 16739,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Cardinal/cardinal_internacional_50.json",
+      "status": "valid",
+      "size_bytes": 15536,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Cardinal/cardinal_internacional_70.json",
+      "status": "valid",
+      "size_bytes": 16363,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Coris/coris_business.json",
+      "status": "valid",
+      "size_bytes": 18371,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Coris/coris_diamond_plus.json",
+      "status": "valid",
+      "size_bytes": 18041,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Coris/coris_gold_plus.json",
+      "status": "valid",
+      "size_bytes": 17838,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Coris/coris_plan_global.json",
+      "status": "valid",
+      "size_bytes": 16875,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Coris/coris_silver_compara.json",
+      "status": "valid",
+      "size_bytes": 17392,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Coris/coris_sudamérica_y_mundo.json",
+      "status": "valid",
+      "size_bytes": 16115,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_blue_long_stay.json",
+      "status": "valid",
+      "size_bytes": 18088,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_básico_comparaonline.json",
+      "status": "valid",
+      "size_bytes": 17435,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_euromundo_plus.json",
+      "status": "valid",
+      "size_bytes": 17045,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_green_long_stay.json",
+      "status": "valid",
+      "size_bytes": 18895,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_silver_long_stay.json",
+      "status": "valid",
+      "size_bytes": 17231,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_travel_18.json",
+      "status": "valid",
+      "size_bytes": 16378,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_travel_25.json",
+      "status": "valid",
+      "size_bytes": 16250,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_travel_30.json",
+      "status": "valid",
+      "size_bytes": 15909,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_turistico_master.json",
+      "status": "valid",
+      "size_bytes": 17843,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_turistico_master_plus.json",
+      "status": "valid",
+      "size_bytes": 16306,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_turístico.json",
+      "status": "valid",
+      "size_bytes": 17775,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Intermac/intermac_turístico_plus.json",
+      "status": "valid",
+      "size_bytes": 18061,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_aventura_17.json",
+      "status": "valid",
+      "size_bytes": 15768,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_entre_mundos.json",
+      "status": "valid",
+      "size_bytes": 17799,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_estelar_europa.json",
+      "status": "valid",
+      "size_bytes": 16999,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_intercontinental.json",
+      "status": "valid",
+      "size_bytes": 16533,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_intermundo.json",
+      "status": "valid",
+      "size_bytes": 17615,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_long_trip_basic.json",
+      "status": "valid",
+      "size_bytes": 16113,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_mundial.json",
+      "status": "valid",
+      "size_bytes": 16413,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/Interwelt/interwelt_somos_europa.json",
+      "status": "valid",
+      "size_bytes": 16324,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_15k.json",
+      "status": "valid",
+      "size_bytes": 15751,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_20k.json",
+      "status": "valid",
+      "size_bytes": 15818,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_25k.json",
+      "status": "valid",
+      "size_bytes": 15998,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_35k.json",
+      "status": "valid",
+      "size_bytes": 15801,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_50k.json",
+      "status": "valid",
+      "size_bytes": 17223,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_55k.json",
+      "status": "valid",
+      "size_bytes": 16898,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_57k.json",
+      "status": "valid",
+      "size_bytes": 15548,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/NOMA/noma_noma_90k.json",
+      "status": "valid",
+      "size_bytes": 16274,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/PAX/pax_basic.json",
+      "status": "valid",
+      "size_bytes": 17637,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/PAX/pax_classy.json",
+      "status": "valid",
+      "size_bytes": 17101,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/PAX/pax_classy_plus.json",
+      "status": "valid",
+      "size_bytes": 17510,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/PAX/pax_light.json",
+      "status": "valid",
+      "size_bytes": 16617,
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "product": "products/PAX/pax_light_senior.json",
+      "status": "valid",
+      "size_bytes": 17310,
+      "errors": [
+        ""
+      ]
+    }
+  ]
+}

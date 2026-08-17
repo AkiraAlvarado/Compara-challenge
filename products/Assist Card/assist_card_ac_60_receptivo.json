@@ -1,0 +1,528 @@
+{
+  "company": {
+    "name": "Assist Card",
+    "brand": "Assist Card",
+    "insurance_underwriter": "Chubb Seguros"
+  },
+  "product": {
+    "product_name": "AC 60 Receptivo",
+    "product_variant": "Internacional Receptivo",
+    "policy_type": "Asistencia al viajero",
+    "global_limit": 60000,
+    "global_currency": "USD",
+    "alternate_global_limit": 0,
+    "alternate_global_currency": "",
+    "alternate_limit_region": ""
+  },
+  "eligibility": {
+    "minimum_age": 0,
+    "maximum_age": 85,
+    "age_limit_applies": true,
+    "eligible_traveler_type": "Pasajeros de hasta 85 años",
+    "eligibility_notes": [
+      "Aplicable al titular indicado en el voucher."
+    ]
+  },
+  "validity": {
+    "annual_multi_trip": false,
+    "long_stay": false,
+    "maximum_consecutive_trip_days": 365,
+    "maximum_total_travel_days": 365,
+    "coverage_starts_with_trip": true,
+    "coverage_ends_on_return_home": true,
+    "medical_waiting_period_hours": 0,
+    "validity_notes": [
+      "Vigencia del 26 al 30 de enero de 2025 inclusive."
+    ],
+    "hospitalization_extension_days": 7,
+    "covid_waiting_period_days": 0
+  },
+  "territory": {
+    "coverage_area": "Internacional Receptivo",
+    "residence_country_covered": false,
+    "issuance_country_covered": true,
+    "minimum_distance_from_residence_km": 100,
+    "reimbursement_only_without_network": true,
+    "excluded_territories": [
+      "País de residencia habitual del titular",
+      "Países en guerra civil o extranjera"
+    ],
+    "territory_notes": [
+      "Producto expresamente identificado como Internacional Receptivo; cubre el país de emisión conforme a las condiciones aplicables."
+    ]
+  },
+  "assistance_contact": {
+    "mobile_app_available": true,
+    "telemedicine_available": true,
+    "whatsapp": "+5491127039665",
+    "phone_numbers": [
+      "+54 (11) 5555-1500",
+      "+1 800-874-2223",
+      "+34 (91) 788-3333",
+      "+82 (2) 2023-5858"
+    ],
+    "support_website": "www.assistcard.com/listadotelefonico"
+  },
+  "policy_conditions": {
+    "prior_authorization_required": true,
+    "emergency_notification_hours": 24,
+    "non_accumulation_of_limits": true,
+    "family_limits_shared": false,
+    "key_exclusions": [
+      "Preexistencias y cronicidades, salvo el límite expresamente incluido.",
+      "Actividades deportivas excluidas por las condiciones generales.",
+      "Gastos no autorizados previamente, salvo emergencias comunicadas dentro de 24 horas."
+    ]
+  },
+  "coverages": {
+    "accident_medical": {
+      "included": true,
+      "limit": 60000,
+      "currency": "USD",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Asistencia médica por accidente durante la vigencia.",
+      "notes": [
+        "Sujeta a autorización y condiciones generales."
+      ]
+    },
+    "illness_medical": {
+      "included": true,
+      "limit": 60000,
+      "currency": "USD",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Asistencia médica por enfermedad no preexistente, incluido COVID-19.",
+      "notes": [
+        "Cubre enfermedades repentinas y agudas conforme a las condiciones generales."
+      ]
+    },
+    "preexisting_conditions": {
+      "included": true,
+      "limit": 10000,
+      "currency": "USD",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Episodios agudos, imprevisibles y urgentes de dolencias preexistentes o crónicas.",
+      "notes": [
+        "Limitada a estabilización del cuadro agudo; no cubre tratamientos definitivos ni continuidad de tratamientos previos."
+      ]
+    },
+    "outpatient_medication": {
+      "included": true,
+      "limit": 1000,
+      "currency": "USD",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Medicamentos prescritos en asistencias ambulatorias.",
+      "notes": [
+        "Sujeta a prescripción y autorización."
+      ]
+    },
+    "emergency_dental": {
+      "included": true,
+      "limit": 600,
+      "currency": "USD",
+      "per_tooth_limit": 300,
+      "per_tooth_currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Odontología de urgencia por infección o trauma.",
+      "notes": [
+        "Limitada al tratamiento del dolor y/o extracción."
+      ]
+    },
+    "prosthetics_orthotics": {
+      "included": true,
+      "limit": 2500,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Prótesis y órtesis prescritas y autorizadas.",
+      "notes": [
+        "Solo cuando sean necesarias por la asistencia cubierta."
+      ]
+    },
+    "sports_medical": {
+      "included": true,
+      "limit": 10000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Práctica recreativa de deportes en ámbitos adecuados y autorizados.",
+      "notes": [
+        "Continúan excluidos los deportes y actividades específicamente excluidos por las condiciones generales."
+      ]
+    },
+    "pregnancy_complications": {
+      "included": true,
+      "limit": 10000,
+      "currency": "USD",
+      "maximum_pregnancy_week": 26,
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Complicaciones claras e imprevisibles del embarazo.",
+      "notes": [
+        "No cubre embarazo normal, parto o cesárea normales ni atenciones posteriores a la semana 26."
+      ],
+      "minimum_pregnancy_week": 0,
+      "minimum_age": 0,
+      "maximum_age": 85
+    },
+    "medical_transport": {
+      "included": true,
+      "limit": 0,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Traslado sanitario al centro asistencial determinado por Assist Card.",
+      "notes": [
+        "Incluido sin límite específico; sujeto al monto máximo global."
+      ]
+    },
+    "medical_repatriation": {
+      "included": true,
+      "limit": 60000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Repatriación sanitaria al país de residencia habitual.",
+      "notes": [
+        "Incluida dentro del monto máximo global."
+      ]
+    },
+    "companion_support": {
+      "included": true,
+      "travel_limit": 0,
+      "travel_currency": "USD",
+      "accommodation_daily_limit": 75,
+      "accommodation_total_limit": 300,
+      "accommodation_currency": "USD",
+      "scope": "Traslado y estancia de un familiar cuando el titular viaja solo y permanece hospitalizado.",
+      "notes": [
+        "El traslado del familiar está incluido; la estancia tiene límite diario y total indicados."
+      ],
+      "accommodation_maximum_days": 0
+    },
+    "return_travel_change": {
+      "included": true,
+      "limit": 0,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Diferencia de tarifa por viaje de regreso retrasado o anticipado.",
+      "notes": [
+        "Sujeta a las causas y requisitos de autorización previstos en las condiciones generales."
+      ]
+    },
+    "forced_rest_accommodation": {
+      "included": true,
+      "daily_limit": 180,
+      "total_limit": 900,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Alojamiento por reposo forzoso posterior a hospitalización.",
+      "notes": [
+        "Requiere hospitalización autorizada de al menos 5 días."
+      ]
+    },
+    "flight_delay": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "trigger_hours": 0,
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "funeral_repatriation": {
+      "included": true,
+      "limit": 0,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Repatriación o traslado funerario del titular.",
+      "notes": [
+        "Incluida dentro del monto máximo global y sujeta a las condiciones generales."
+      ]
+    },
+    "baggage_delay": {
+      "included": true,
+      "payment_per_interval": 50,
+      "total_limit": 200,
+      "currency": "USD",
+      "trigger_hours": 8,
+      "payment_interval_hours": 6,
+      "scope": "Demora en la entrega de equipaje despachado en bodega.",
+      "notes": [
+        "Cobertura complementaria a la indemnización de la aerolínea."
+      ]
+    },
+    "baggage_loss": {
+      "included": true,
+      "limit": 1200,
+      "currency": "USD",
+      "per_kg_limit": 40,
+      "per_kg_currency": "USD",
+      "supplementary_to_carrier": true,
+      "scope": "Extravío total de equipaje despachado en transporte internacional regular.",
+      "notes": [
+        "Cobertura complementaria; el total por kilogramo es USD 40 y el máximo total USD 1.200."
+      ]
+    },
+    "legal_assistance": {
+      "included": true,
+      "limit": 5000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Asistencia legal.",
+      "notes": [
+        ""
+      ]
+    },
+    "bail_advance": {
+      "included": true,
+      "limit": 25000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Anticipo de fondos para fianzas por responsabilidad en un accidente.",
+      "notes": [
+        "Anticipo en concepto de préstamo."
+      ]
+    },
+    "document_assistance": {
+      "included": true,
+      "limit": 0,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Asistencia en caso de robo o extravío de documentos.",
+      "notes": [
+        ""
+      ]
+    },
+    "accidental_death": {
+      "included": true,
+      "limit": 100000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Muerte accidental en transporte público.",
+      "notes": [
+        "Seguro amparado por Chubb Seguros.",
+        "Máximo global para accidentes con más de un titular: USD 2.500.000."
+      ]
+    },
+    "permanent_disability": {
+      "included": true,
+      "limit": 20000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Invalidez total y permanente exclusivamente por accidente durante el viaje.",
+      "notes": [
+        "Seguro amparado por Chubb Seguros."
+      ]
+    },
+    "trip_cancellation_interruption": {
+      "included": true,
+      "limit": 100,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Penalidad por cancelación de ticket aéreo internacional.",
+      "notes": [
+        "Límite de USD 100 por evento."
+      ],
+      "maximum_event_limit": 100,
+      "maximum_event_currency": "USD"
+    },
+    "covid_trip_disruption": {
+      "included": false,
+      "cancellation_limit": 0,
+      "return_change_limit": 0,
+      "companion_travel_limit": 0,
+      "companion_accommodation_total_limit": 0,
+      "currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "covid_medical": {
+      "included": true,
+      "limit": 60000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "USD",
+      "scope": "Asistencia médica por enfermedad no preexistente, incluido COVID-19.",
+      "notes": [
+        ""
+      ]
+    },
+    "baggage_damage": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "emergency_fund_transfer": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "laptop_rental": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "commercial_document_translation": {
+      "included": false,
+      "word_limit": 0,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "emergency_return_home": {
+      "included": true,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "Regreso anticipado por siniestro grave en el domicilio.",
+      "notes": [
+        ""
+      ]
+    },
+    "executive_replacement": {
+      "included": true,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "Traslado de ejecutivos por emergencia.",
+      "notes": [
+        ""
+      ],
+      "maximum_days": 0
+    },
+    "minor_accompaniment": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "cruise_medical": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "protected_bag": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "minimum_age": 0,
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "electronics_theft": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "minimum_age": 0,
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "psychological_assistance": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "covid_quarantine_accommodation": {
+      "included": false,
+      "daily_limit": 0,
+      "total_limit": 0,
+      "currency": "USD",
+      "alternate_daily_limit": 0,
+      "alternate_total_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "maximum_days": 0,
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "medical_second_opinion": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "administrative_repatriation": {
+      "included": true,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "Repatriación o traslados funerarios.",
+      "notes": [
+        ""
+      ]
+    },
+    "cruise_continuation": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    },
+    "missed_connection": {
+      "included": false,
+      "limit": 0,
+      "currency": "USD",
+      "scope": "",
+      "notes": [
+        ""
+      ]
+    }
+  }
+}

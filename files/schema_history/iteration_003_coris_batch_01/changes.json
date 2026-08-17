@@ -1,0 +1,32 @@
+{
+  "company": "Coris",
+  "batch": 1,
+  "model_changes": {
+    "company": "Coris",
+    "summary": "Se agregaron coberturas diferenciables para acompañamiento de menores, asistencia médica en cruceros, bolso protegido y robo de equipos electrónicos. El regreso por quiebra de aerolínea se reutiliza en emergency_return_home; las restantes prestaciones se representan mediante campos existentes.",
+    "added_fields": [
+      "coverages.minor_accompaniment",
+      "coverages.cruise_medical",
+      "coverages.protected_bag",
+      "coverages.electronics_theft"
+    ],
+    "ignored_information": [
+      "Sublímites por tipo de artículo de bolso protegido y equipos electrónicos; se conservan como notas de alcance de sus coberturas agregadas.",
+      "Llamado de cortesía, línea de consultas, transmisión de mensajes urgentes y orientación por pérdida de vuelo, por ser asistencias administrativas sin límite comparable.",
+      "Datos personales, fechas de vouchers, emisor, teléfonos regionales y recomendaciones operativas.",
+      "Reglas documentales, plazos de reclamación, requisitos de autorización y exclusiones legales detalladas, salvo los conceptos ya representables en campos y notas existentes.",
+      "El recargo etario del 50%, condiciones de upgrades y textos promocionales."
+    ]
+  },
+  "accepted_added_fields": [
+    "coverages.minor_accompaniment",
+    "coverages.cruise_medical",
+    "coverages.protected_bag",
+    "coverages.electronics_theft"
+  ],
+  "rejected_breaking_changes": [
+    ""
+  ],
+  "schema_field_count": 329,
+  "created_at": "2026-08-16T03:55:45.078791+00:00"
+}

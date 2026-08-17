@@ -1,0 +1,15 @@
+{
+  "company": "Interwelt",
+  "source_hash": "6fbe5aa832804a6247d565eac49d691be8000889bb3dff3ef286079fa8d90e1c",
+  "prompt_hash": "08065b051697be65b37b709569261e2f46210d74b7b2943fd48aa615b83067ca",
+  "config_hash": "2c37f3226c990f265db4033fcb3c2c32f5f8d8f8e207a3e1de7981c6641976e5",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "rules_version": "1.0",
+  "source_files": [
+    "files/markdown/Interwelt/CCGG/CONDICIONES GENERALES INTERWELT 2025.md"
+  ],
+  "source_characters": 231558,
+  "context_characters": 56099,
+  "updated_at": "2026-08-16T03:50:23.786574+00:00"
+}

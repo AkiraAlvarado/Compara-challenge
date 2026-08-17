@@ -1,0 +1,532 @@
+{
+  "company": {
+    "name": "Cardinal Servicios Integrales S.A.",
+    "brand": "Cardinal Assistance",
+    "insurance_underwriter": ""
+  },
+  "product": {
+    "product_name": "Europa y El Mundo",
+    "product_variant": "",
+    "policy_type": "Asistencia al viajero",
+    "global_limit": 30000,
+    "global_currency": "EUR",
+    "alternate_global_limit": 25000,
+    "alternate_global_currency": "USD",
+    "alternate_limit_region": "Resto del mundo fuera del Territorio Schengen"
+  },
+  "eligibility": {
+    "minimum_age": 0,
+    "maximum_age": 74,
+    "age_limit_applies": true,
+    "eligible_traveler_type": "Ciudadano o residente permanente del país de contratación",
+    "eligibility_notes": [
+      "El voucher fue emitido para una persona de 69 años.",
+      "No aplica cobertura en el país de residencia."
+    ]
+  },
+  "validity": {
+    "annual_multi_trip": false,
+    "long_stay": false,
+    "maximum_consecutive_trip_days": 0,
+    "maximum_total_travel_days": 34,
+    "coverage_starts_with_trip": true,
+    "coverage_ends_on_return_home": true,
+    "medical_waiting_period_hours": 0,
+    "validity_notes": [
+      "Vigencia del 03/12/2024 al 05/01/2025.",
+      "El voucher indica 34 días de vigencia.",
+      "Mínimo de emisión: 5 días; máximo de emisión: 120 días."
+    ],
+    "hospitalization_extension_days": 5,
+    "covid_waiting_period_days": 0
+  },
+  "territory": {
+    "coverage_area": "Europa y mundial, excepto país de residencia",
+    "residence_country_covered": false,
+    "issuance_country_covered": false,
+    "minimum_distance_from_residence_km": 0,
+    "reimbursement_only_without_network": false,
+    "excluded_territories": [
+      "País de residencia"
+    ],
+    "territory_notes": [
+      "Tope de EUR 30.000 dentro del Territorio Schengen y USD 25.000 en el resto del mundo."
+    ]
+  },
+  "assistance_contact": {
+    "mobile_app_available": false,
+    "telemedicine_available": false,
+    "whatsapp": "",
+    "phone_numbers": [
+      "0800 999 0994",
+      "0800 891 8181",
+      "1 866 430 9268",
+      "900 995 461",
+      "+54 11 4129-7600",
+      "+54 11 4129-7501",
+      "+54 11 4129-7502"
+    ],
+    "support_website": "https://www.cardinalassistance.com"
+  },
+  "policy_conditions": {
+    "prior_authorization_required": true,
+    "emergency_notification_hours": 24,
+    "non_accumulation_of_limits": true,
+    "family_limits_shared": false,
+    "key_exclusions": [
+      "Preexistencias, salvo la atención inicial y compensación del cuadro agudo indicada en el voucher.",
+      "Accidentes deportivos sujetos al límite específico de EUR 300.",
+      "El incumplimiento del aviso y autorización previa puede impedir el reintegro."
+    ]
+  },
+  "coverages": {
+    "accident_medical": {
+      "included": true,
+      "limit": 30000,
+      "currency": "EUR",
+      "alternate_limit": 25000,
+      "alternate_currency": "USD",
+      "alternate_region": "Resto del mundo fuera del Territorio Schengen",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Accidentes durante el viaje; accidentes deportivos limitados a EUR 300.",
+      "notes": [
+        "El límite global y médico es EUR 30.000 en Schengen y USD 25.000 en el resto del mundo."
+      ]
+    },
+    "illness_medical": {
+      "included": true,
+      "limit": 30000,
+      "currency": "EUR",
+      "alternate_limit": 25000,
+      "alternate_currency": "USD",
+      "alternate_region": "Resto del mundo fuera del Territorio Schengen",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Enfermedades agudas e imprevistas durante el viaje.",
+      "notes": [
+        "Incluye especialistas, exámenes, terapias, internación, cirugía, terapia intensiva, unidad coronaria y traslados sanitarios."
+      ]
+    },
+    "preexisting_conditions": {
+      "included": true,
+      "limit": 0,
+      "currency": "EUR",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Atención inicial de urgencia y compensación del cuadro agudo.",
+      "notes": [
+        "El voucher no indica el límite monetario de esta cobertura."
+      ]
+    },
+    "outpatient_medication": {
+      "included": true,
+      "limit": 800,
+      "currency": "EUR",
+      "alternate_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Medicamentos recetados para la afección asistida.",
+      "notes": [
+        "Se imputa al límite de gastos médicos."
+      ]
+    },
+    "emergency_dental": {
+      "included": true,
+      "limit": 300,
+      "currency": "EUR",
+      "per_tooth_limit": 0,
+      "per_tooth_currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Odontología de urgencia.",
+      "notes": [
+        "Limitada al tratamiento del dolor y/o extracción."
+      ]
+    },
+    "prosthetics_orthotics": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "Excluidas por las condiciones generales."
+      ]
+    },
+    "sports_medical": {
+      "included": true,
+      "limit": 300,
+      "currency": "EUR",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Accidentes deportivos.",
+      "notes": [
+        "Aplican exclusiones específicas para deportes peligrosos y de alto riesgo."
+      ]
+    },
+    "pregnancy_complications": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "maximum_pregnancy_week": 26,
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Complicaciones claras e imprevisibles del embarazo.",
+      "notes": [
+        "No cubre partos, maternidad ni atención posterior a la semana 26."
+      ],
+      "minimum_pregnancy_week": 0,
+      "minimum_age": 0,
+      "maximum_age": 0
+    },
+    "medical_transport": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Traslado sanitario autorizado al centro adecuado.",
+      "notes": [
+        "Sujeto a autorización del Departamento Médico."
+      ]
+    },
+    "medical_repatriation": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Repatriación sanitaria por enfermedad o accidente.",
+      "notes": [
+        "Sujeta a autorización médica."
+      ]
+    },
+    "companion_support": {
+      "included": false,
+      "travel_limit": 0,
+      "travel_currency": "",
+      "accommodation_daily_limit": 0,
+      "accommodation_total_limit": 0,
+      "accommodation_currency": "",
+      "scope": "Regreso de acompañante del pasajero repatriado.",
+      "notes": [
+        "El voucher indica expresamente que no está incluido."
+      ],
+      "accommodation_maximum_days": 0
+    },
+    "return_travel_change": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Garantía de viaje de regreso y regreso por enfermedad o accidente asistido.",
+      "notes": [
+        "El voucher no indica límite monetario."
+      ]
+    },
+    "forced_rest_accommodation": {
+      "included": true,
+      "daily_limit": 50,
+      "total_limit": 500,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Hotel por convalecencia.",
+      "notes": [
+        "Cubre USD 50 por día hasta USD 500 total."
+      ]
+    },
+    "flight_delay": {
+      "included": true,
+      "limit": 100,
+      "currency": "USD",
+      "trigger_hours": 6,
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Gastos por vuelo demorado o cancelado.",
+      "notes": [
+        "Aplica por demora superior a 6 horas."
+      ]
+    },
+    "funeral_repatriation": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Repatriación funeraria o traslado de restos.",
+      "notes": [
+        "Debe solicitarse dentro de 48 horas del fallecimiento."
+      ]
+    },
+    "baggage_delay": {
+      "included": true,
+      "payment_per_interval": 200,
+      "total_limit": 200,
+      "currency": "USD",
+      "trigger_hours": 48,
+      "payment_interval_hours": 0,
+      "scope": "Gastos por demora de equipaje.",
+      "notes": [
+        "Aplica por más de 48 horas y hasta USD 200."
+      ]
+    },
+    "baggage_loss": {
+      "included": true,
+      "limit": 1200,
+      "currency": "USD",
+      "per_kg_limit": 0,
+      "per_kg_currency": "",
+      "supplementary_to_carrier": true,
+      "scope": "Compensación complementaria por pérdida de equipaje en vuelos internacionales.",
+      "notes": [
+        "Máximo una compensación por viaje; requiere indemnización de la aerolínea."
+      ]
+    },
+    "legal_assistance": {
+      "included": true,
+      "limit": 4000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Adelanto para honorarios de abogados.",
+      "notes": [
+        "Sujeto a las condiciones generales."
+      ]
+    },
+    "bail_advance": {
+      "included": true,
+      "limit": 10000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Adelanto para fianza.",
+      "notes": [
+        "Es un préstamo y debe devolverse dentro de 30 días."
+      ]
+    },
+    "document_assistance": {
+      "included": true,
+      "limit": 80,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Asistencia por extravío de documentos y tarjetas; Wallet Assistance.",
+      "notes": [
+        "Wallet Assistance: reembolso hasta USD 80."
+      ]
+    },
+    "accidental_death": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "Seguro de accidentes personales no incluido."
+      ]
+    },
+    "permanent_disability": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "Seguro por incapacidad total y permanente no incluido."
+      ]
+    },
+    "trip_cancellation_interruption": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "",
+      "notes": [
+        "Cancelación e interrupción de viaje no incluidas."
+      ],
+      "maximum_event_limit": 0,
+      "maximum_event_currency": ""
+    },
+    "covid_trip_disruption": {
+      "included": false,
+      "cancellation_limit": 0,
+      "return_change_limit": 0,
+      "companion_travel_limit": 0,
+      "companion_accommodation_total_limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No consta cobertura de interrupción o cancelación por COVID-19."
+      ]
+    },
+    "covid_medical": {
+      "included": true,
+      "limit": 5000,
+      "currency": "USD",
+      "deductible": 0,
+      "deductible_currency": "",
+      "scope": "Asistencia médica en caso de COVID-19.",
+      "notes": [
+        "Sujeta a exclusiones y condiciones generales aplicables."
+      ]
+    },
+    "baggage_damage": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "Compensación por equipaje dañado no incluida."
+      ]
+    },
+    "emergency_fund_transfer": {
+      "included": true,
+      "limit": 2000,
+      "currency": "USD",
+      "scope": "Transferencia de fondos en caso de urgencia.",
+      "notes": [
+        "El beneficiario debe entregar previamente los fondos a transferir."
+      ]
+    },
+    "laptop_rental": {
+      "included": true,
+      "limit": 200,
+      "currency": "USD",
+      "scope": "Alquiler de notebook por robo o rotura durante el viaje.",
+      "notes": [
+        "Requiere denuncia policial y declaración aduanera."
+      ]
+    },
+    "commercial_document_translation": {
+      "included": true,
+      "word_limit": 2100,
+      "limit": 0,
+      "currency": "",
+      "scope": "Traducción de documentos comerciales en viajes de negocios.",
+      "notes": [
+        "Máximo 2.100 palabras."
+      ]
+    },
+    "emergency_return_home": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "scope": "Regreso anticipado por siniestro en el domicilio.",
+      "notes": [
+        "El voucher no indica límite monetario."
+      ]
+    },
+    "executive_replacement": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "scope": "Reemplazo de ejecutivo.",
+      "notes": [
+        "El voucher no indica límite monetario."
+      ],
+      "maximum_days": 0
+    },
+    "minor_accompaniment": {
+      "included": true,
+      "scope": "Acompañamiento y regreso de menores en los supuestos previstos.",
+      "notes": [
+        "Aplicable al menor beneficiario cuando su único acompañante queda imposibilitado."
+      ]
+    },
+    "cruise_medical": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        "No consta cobertura específica de crucero."
+      ]
+    },
+    "protected_bag": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "minimum_age": 0,
+      "scope": "",
+      "notes": [
+        "No consta incluida."
+      ]
+    },
+    "electronics_theft": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "minimum_age": 0,
+      "scope": "",
+      "notes": [
+        "No consta incluida."
+      ]
+    },
+    "psychological_assistance": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        "Los trastornos psíquicos están excluidos por las condiciones generales."
+      ]
+    },
+    "covid_quarantine_accommodation": {
+      "included": false,
+      "daily_limit": 0,
+      "total_limit": 0,
+      "currency": "",
+      "alternate_daily_limit": 0,
+      "alternate_total_limit": 0,
+      "alternate_currency": "",
+      "alternate_region": "",
+      "maximum_days": 0,
+      "scope": "",
+      "notes": [
+        "No consta incluida."
+      ]
+    },
+    "medical_second_opinion": {
+      "included": false,
+      "scope": "",
+      "notes": [
+        "No consta incluida."
+      ]
+    },
+    "administrative_repatriation": {
+      "included": true,
+      "limit": 0,
+      "currency": "",
+      "scope": "Trámites administrativos asociados a la repatriación funeraria.",
+      "notes": [
+        "El voucher incluye repatriación funeraria o traslado de restos."
+      ]
+    },
+    "cruise_continuation": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "Compensación de gastos por Trip Delay no incluida."
+      ]
+    },
+    "missed_connection": {
+      "included": false,
+      "limit": 0,
+      "currency": "",
+      "scope": "",
+      "notes": [
+        "No consta cobertura específica de conexión perdida."
+      ]
+    }
+  }
+}

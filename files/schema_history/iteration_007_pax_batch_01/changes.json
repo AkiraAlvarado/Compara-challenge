@@ -1,0 +1,40 @@
+{
+  "company": "PAX",
+  "batch": 1,
+  "model_changes": {
+    "company": "PAX",
+    "summary": "Se incorporaron atributos cuantitativos para condiciones diferenciadoras de PAX que no podían representarse con precisión en los campos vigentes: carencia COVID, rangos específicos de embarazo, duración de estadía de acompañante y sustitución ejecutiva, y tope máximo compartido por evento en cancelación multicausa.",
+    "added_fields": [
+      "validity.covid_waiting_period_days",
+      "coverages.pregnancy_complications.minimum_pregnancy_week",
+      "coverages.pregnancy_complications.minimum_age",
+      "coverages.pregnancy_complications.maximum_age",
+      "coverages.companion_support.accommodation_maximum_days",
+      "coverages.executive_replacement.maximum_days",
+      "coverages.trip_cancellation_interruption.maximum_event_limit",
+      "coverages.trip_cancellation_interruption.maximum_event_currency"
+    ],
+    "ignored_information": [
+      "Datos personales, fechas, destino, documento y teléfono de los vouchers por no describir el producto.",
+      "Detalles operativos de reclamos, documentación, subrogación, fuerza mayor y red de asistencia por ser administrativos o legales.",
+      "Listados de exclusiones específicas y actividades deportivas, representables mediante scope, notes y key_exclusions.",
+      "La repatriación por quiebra de aerolínea y la localización de equipaje se pueden expresar en scope o notes de coberturas existentes de regreso y asistencia documental.",
+      "Los upgrades no incluidos expresamente en los vouchers del lote no se modelaron como nuevas coberturas."
+    ]
+  },
+  "accepted_added_fields": [
+    "validity.covid_waiting_period_days",
+    "coverages.pregnancy_complications.minimum_pregnancy_week",
+    "coverages.pregnancy_complications.minimum_age",
+    "coverages.pregnancy_complications.maximum_age",
+    "coverages.companion_support.accommodation_maximum_days",
+    "coverages.trip_cancellation_interruption.maximum_event_limit",
+    "coverages.trip_cancellation_interruption.maximum_event_currency",
+    "coverages.executive_replacement.maximum_days"
+  ],
+  "rejected_breaking_changes": [
+    ""
+  ],
+  "schema_field_count": 376,
+  "created_at": "2026-08-16T03:58:41.172820+00:00"
+}

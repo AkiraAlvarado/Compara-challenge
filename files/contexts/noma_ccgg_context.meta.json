@@ -1,0 +1,15 @@
+{
+  "company": "NOMA",
+  "source_hash": "0b87db390a2714429109f6a47710d5b903b3f435e415b817ea40139fff2c2854",
+  "prompt_hash": "08065b051697be65b37b709569261e2f46210d74b7b2943fd48aa615b83067ca",
+  "config_hash": "2c37f3226c990f265db4033fcb3c2c32f5f8d8f8e207a3e1de7981c6641976e5",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "rules_version": "1.0",
+  "source_files": [
+    "files/markdown/NOMA/CCGG/GGCC - Noma.md"
+  ],
+  "source_characters": 165982,
+  "context_characters": 44840,
+  "updated_at": "2026-08-16T03:51:51.382109+00:00"
+}

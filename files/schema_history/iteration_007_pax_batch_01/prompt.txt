@@ -1,0 +1,3873 @@
+=== SYSTEM PROMPT ===
+Actúa como Arquitecto de Datos experto en seguros de viaje y evolución retrocompatible de JSON Schema.
+
+Recibirás un SCHEMA VIGENTE, CCGG filtradas y vouchers completos de una nueva compañía o de un nuevo lote. Debes devolver el schema completo actualizado.
+
+La respuesta debe ser un único objeto JSON con esta forma exacta:
+{
+  "schema": { ... JSON Schema completo actualizado ... },
+  "changes": {
+    "company": "",
+    "summary": "",
+    "added_fields": [""],
+    "ignored_information": [""]
+  }
+}
+
+REGLAS DE EVOLUCIÓN
+1. La evolución es solo aditiva: no elimines, renombres ni cambies el tipo de campos existentes.
+2. Reutiliza un campo existente cuando el nuevo documento exprese el mismo concepto con otra terminología.
+3. Agrega un campo solo si la nueva información es relevante para comparar productos y no puede representarse correctamente con el schema vigente.
+4. No agregues campos para frases legales aisladas, texto administrativo o condiciones que puedan expresarse en notes breves.
+5. Mantén nombres de campos en inglés y snake_case.
+6. Conserva exactamente todas las reglas estructurales del schema vigente.
+7. Usa únicamente object, string, number, integer, boolean y array de strings.
+8. No uses null, anyOf, oneOf, allOf, $ref, $defs ni listas de objetos.
+9. No uses enum, const, pattern, format ni máximos basados en los valores observados.
+10. Todas las propiedades deben ser required y todos los objetos deben tener additionalProperties: false.
+11. Defaults obligatorios: 0, "", false y [""] según el tipo.
+12. No crees raw_text, legal_text, source_paragraphs, traveler_conditions ni listas de párrafos.
+13. Evita crecimiento innecesario. Un nuevo campo debe resolver una diferencia real y reutilizable.
+14. El resultado debe seguir describiendo un único producto.
+15. Devuelve siempre el schema completo, no un parche.
+
+En changes explica brevemente qué campos propusiste y qué información decidiste no modelar por ser irrelevante o redundante.
+
+Devuelve únicamente JSON válido, sin Markdown ni explicaciones fuera del objeto.
+
+=== USER INPUT ===
+COMPAÑÍA ANALIZADA: PAX
+
+## SCHEMA VIGENTE
+{
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": ""
+        },
+        "brand": {
+          "type": "string",
+          "default": ""
+        },
+        "insurance_underwriter": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "required": [
+        "name",
+        "brand",
+        "insurance_underwriter"
+      ],
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "product_name": {
+          "type": "string",
+          "default": ""
+        },
+        "product_variant": {
+          "type": "string",
+          "default": ""
+        },
+        "policy_type": {
+          "type": "string",
+          "default": ""
+        },
+        "global_limit": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "global_currency": {
+          "type": "string",
+          "default": ""
+        },
+        "alternate_global_limit": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "alternate_global_currency": {
+          "type": "string",
+          "default": ""
+        },
+        "alternate_limit_region": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "required": [
+        "product_name",
+        "product_variant",
+        "policy_type",
+        "global_limit",
+        "global_currency",
+        "alternate_global_limit",
+        "alternate_global_currency",
+        "alternate_limit_region"
+      ],
+      "additionalProperties": false
+    },
+    "eligibility": {
+      "type": "object",
+      "properties": {
+        "minimum_age": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "maximum_age": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "age_limit_applies": {
+          "type": "boolean",
+          "default": false
+        },
+        "eligible_traveler_type": {
+          "type": "string",
+          "default": ""
+        },
+        "eligibility_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "minimum_age",
+        "maximum_age",
+        "age_limit_applies",
+        "eligible_traveler_type",
+        "eligibility_notes"
+      ],
+      "additionalProperties": false
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "annual_multi_trip": {
+          "type": "boolean",
+          "default": false
+        },
+        "long_stay": {
+          "type": "boolean",
+          "default": false
+        },
+        "maximum_consecutive_trip_days": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "maximum_total_travel_days": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "coverage_starts_with_trip": {
+          "type": "boolean",
+          "default": false
+        },
+        "coverage_ends_on_return_home": {
+          "type": "boolean",
+          "default": false
+        },
+        "medical_waiting_period_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "validity_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        },
+        "hospitalization_extension_days": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        }
+      },
+      "required": [
+        "annual_multi_trip",
+        "long_stay",
+        "maximum_consecutive_trip_days",
+        "maximum_total_travel_days",
+        "coverage_starts_with_trip",
+        "coverage_ends_on_return_home",
+        "medical_waiting_period_hours",
+        "validity_notes",
+        "hospitalization_extension_days"
+      ],
+      "additionalProperties": false
+    },
+    "territory": {
+      "type": "object",
+      "properties": {
+        "coverage_area": {
+          "type": "string",
+          "default": ""
+        },
+        "residence_country_covered": {
+          "type": "boolean",
+          "default": false
+        },
+        "issuance_country_covered": {
+          "type": "boolean",
+          "default": false
+        },
+        "minimum_distance_from_residence_km": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "reimbursement_only_without_network": {
+          "type": "boolean",
+          "default": false
+        },
+        "excluded_territories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        },
+        "territory_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "coverage_area",
+        "residence_country_covered",
+        "issuance_country_covered",
+        "minimum_distance_from_residence_km",
+        "reimbursement_only_without_network",
+        "excluded_territories",
+        "territory_notes"
+      ],
+      "additionalProperties": false
+    },
+    "assistance_contact": {
+      "type": "object",
+      "properties": {
+        "mobile_app_available": {
+          "type": "boolean",
+          "default": false
+        },
+        "telemedicine_available": {
+          "type": "boolean",
+          "default": false
+        },
+        "whatsapp": {
+          "type": "string",
+          "default": ""
+        },
+        "phone_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        },
+        "support_website": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "required": [
+        "mobile_app_available",
+        "telemedicine_available",
+        "whatsapp",
+        "phone_numbers",
+        "support_website"
+      ],
+      "additionalProperties": false
+    },
+    "policy_conditions": {
+      "type": "object",
+      "properties": {
+        "prior_authorization_required": {
+          "type": "boolean",
+          "default": false
+        },
+        "emergency_notification_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "non_accumulation_of_limits": {
+          "type": "boolean",
+          "default": false
+        },
+        "family_limits_shared": {
+          "type": "boolean",
+          "default": false
+        },
+        "key_exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "prior_authorization_required",
+        "emergency_notification_hours",
+        "non_accumulation_of_limits",
+        "family_limits_shared",
+        "key_exclusions"
+      ],
+      "additionalProperties": false
+    },
+    "coverages": {
+      "type": "object",
+      "properties": {
+        "accident_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "illness_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "preexisting_conditions": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "outpatient_medication": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "emergency_dental": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "per_tooth_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "per_tooth_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "per_tooth_limit",
+            "per_tooth_currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "prosthetics_orthotics": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "sports_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "pregnancy_complications": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "maximum_pregnancy_week": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "maximum_pregnancy_week",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "medical_transport": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "medical_repatriation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "companion_support": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "travel_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "travel_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "accommodation_daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "accommodation_total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "accommodation_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "travel_limit",
+            "travel_currency",
+            "accommodation_daily_limit",
+            "accommodation_total_limit",
+            "accommodation_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "return_travel_change": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "forced_rest_accommodation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "daily_limit",
+            "total_limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "flight_delay": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "trigger_hours": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "trigger_hours",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "funeral_repatriation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "baggage_delay": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "payment_per_interval": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "trigger_hours": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "payment_interval_hours": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "payment_per_interval",
+            "total_limit",
+            "currency",
+            "trigger_hours",
+            "payment_interval_hours",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "baggage_loss": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "per_kg_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "per_kg_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "supplementary_to_carrier": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "per_kg_limit",
+            "per_kg_currency",
+            "supplementary_to_carrier",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "legal_assistance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "bail_advance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "document_assistance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "accidental_death": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "permanent_disability": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "trip_cancellation_interruption": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "covid_trip_disruption": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "cancellation_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "return_change_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "companion_travel_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "companion_accommodation_total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "cancellation_limit",
+            "return_change_limit",
+            "companion_travel_limit",
+            "companion_accommodation_total_limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "covid_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "baggage_damage": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "emergency_fund_transfer": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "laptop_rental": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "commercial_document_translation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "word_limit": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "word_limit",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "emergency_return_home": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "executive_replacement": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "minor_accompaniment": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "cruise_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "protected_bag": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "minimum_age": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "minimum_age",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "electronics_theft": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "minimum_age": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "minimum_age",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "psychological_assistance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "covid_quarantine_accommodation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "maximum_days": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "daily_limit",
+            "total_limit",
+            "currency",
+            "alternate_daily_limit",
+            "alternate_total_limit",
+            "alternate_currency",
+            "alternate_region",
+            "maximum_days",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "medical_second_opinion": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "administrative_repatriation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "cruise_continuation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "missed_connection": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "accident_medical",
+        "illness_medical",
+        "preexisting_conditions",
+        "outpatient_medication",
+        "emergency_dental",
+        "prosthetics_orthotics",
+        "sports_medical",
+        "pregnancy_complications",
+        "medical_transport",
+        "medical_repatriation",
+        "companion_support",
+        "return_travel_change",
+        "forced_rest_accommodation",
+        "flight_delay",
+        "funeral_repatriation",
+        "baggage_delay",
+        "baggage_loss",
+        "legal_assistance",
+        "bail_advance",
+        "document_assistance",
+        "accidental_death",
+        "permanent_disability",
+        "trip_cancellation_interruption",
+        "covid_trip_disruption",
+        "covid_medical",
+        "baggage_damage",
+        "emergency_fund_transfer",
+        "laptop_rental",
+        "commercial_document_translation",
+        "emergency_return_home",
+        "executive_replacement",
+        "minor_accompaniment",
+        "cruise_medical",
+        "protected_bag",
+        "electronics_theft",
+        "psychological_assistance",
+        "covid_quarantine_accommodation",
+        "medical_second_opinion",
+        "administrative_repatriation",
+        "cruise_continuation",
+        "missed_connection"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "company",
+    "product",
+    "eligibility",
+    "validity",
+    "territory",
+    "assistance_contact",
+    "policy_conditions",
+    "coverages"
+  ],
+  "additionalProperties": false
+}
+
+## CONTEXTO CCGG FILTRADO
+# PAX Assistance — Condiciones relevantes
+
+## Naturaleza y documentos aplicables
+
+- Producto de asistencia en viaje, **no constituye seguro**, seguridad social, medicina prepagada, servicio médico a domicilio ni servicio médico ilimitado.
+- Las prestaciones se limitan a **urgencias de cuadros agudos, súbitos, imprevisibles y no excluidos**, para recuperación primaria que permita continuar el viaje. No cubren tratamientos definitivos, electivos, rutinarios, benignos o de larga duración.
+- Los beneficios, topes monetarios, límites cuantitativos, geográficos y de edad aplicables son los indicados en el **voucher/pax id**. Si un beneficio no figura en el voucher/pax id, el plan no lo incluye.
+- Los topes se expresan en **USD o EUR**, según el plan y alcance geográfico contratado. Reembolsos y compensaciones pueden pagarse en moneda local.
+- La compra de uno o más voucher/pax id no acumula beneficios ni vigencias: aplican exclusivamente los topes del voucher/pax id emitido primero.
+- Toda asistencia o tratamiento cesa al regresar al lugar de residencia o al expirar la vigencia, salvo hospitalización cubierta al vencimiento.
+- No se pueden modificar, ampliar ni cancelar voucher/pax id una vez iniciada su vigencia.
+
+## Definiciones relevantes
+
+- **Accidente:** daño corporal súbito causado por agentes externos, violentos, visibles, fuera de control y en movimiento. Se excluyen accidentes originados por descuido, provocación o falta de medidas de prevención del Beneficiario. Si el daño tiene otra causa, cubre hasta el monto de asistencia médica por enfermedad del plan.
+- **Enfermedad o condición médica aguda:** alteración de corto plazo y relativamente severa que puede afectar funciones vitales y generar dolor, debilidad u otra manifestación anormal.
+- **Preexistencia:** enfermedad, condición o proceso físico patológico, conocido o no, originado antes del inicio de vigencia del plan o del viaje, lo que sea posterior, incluso si se manifiesta por primera vez durante el viaje. Incluye procesos que requirieron formación, gestación o incubación previa.
+- **Enfermedad crónica:** proceso patológico continuo, repetitivo y persistente durante más de **30 días**.
+- **Enfermedad recurrente:** reaparición o repetición de una enfermedad o condición ya tratada.
+- **Enfermedad repentina o imprevista:** contraída después del inicio de vigencia del servicio.
+- **Plazo de carencia:** período durante el cual las coberturas no son efectivas; se cuenta por días desde el inicio de vigencia, si el Beneficiario ya está fuera de su residencia habitual al contratar.
+- **Gastos de primera necesidad:** exclusivamente ropa exterior e interior, zapatos, shampoo, acondicionador, jabón, cepillo y pasta dental, desodorante, crema y máquina de afeitar, productos de higiene femenina y maquillaje.
+
+## Beneficiario, edad, residencia y vigencia
+
+- El Beneficiario es la persona natural identificada en el voucher/pax id; las prestaciones son personales e intransferibles.
+- Debe acreditar identidad, voucher/pax id y documentos de viaje.
+- Puede usar beneficios hasta las **00:00 horas** del día de aniversario de la edad límite aplicable al plan. Desde entonces pierde derechos a prestaciones, reembolsos y reclamos por eventos posteriores. Ejemplo indicado: una persona tiene 84 años hasta el día anterior a cumplir 85 años.
+- La vigencia comienza a las **00:00 horas** de la fecha indicada en el voucher/pax id, con el pasajero en territorio extranjero, y finaliza a las **24:00 (23:59)** del último día indicado.
+- La finalización de vigencia cesa automáticamente los beneficios y tratamientos, incluso los iniciados antes del vencimiento, salvo hospitalización cubierta.
+- Los días son corridos; no pueden interrumpirse, reactivarse ni reembolsarse los días no utilizados.
+
+### Duración máxima
+
+- **Viajes Cortos:** máximo **120 días consecutivos** por viaje.
+- **Larga Estadía:**
+  - Hasta **365 días consecutivos** para Beneficiarios de hasta **69 años**.
+  - Hasta **180 días consecutivos** para Beneficiarios entre **70 y 74 años**.
+- **Anuales Multiviajes:** vigencia total de **365 días**; cada viaje no puede superar **30, 45, 60 o 90 días**, según el producto contratado.
+  - Puede requerirse pasaporte que demuestre fecha de salida del país de residencia habitual o de ingreso al país desde donde se solicita asistencia.
+- **Planes Estudiantiles:** solo para personas de hasta **45 años** que estudien o vayan a estudiar; se exige certificado, carnet estudiantil o aceptación de institución educativa.
+- En planes de Viajes Cortos y Anuales Multiviajes de **USD 30.000** y **USD 60.000**, el límite de edad es **85 años**. Desde el primer día del aniversario **86**, la asistencia médica por enfermedad no preexistente o accidente se reduce a **USD 10.000**, sin importar el plan contratado.
+
+### Hospitalización al vencimiento
+
+Si el Beneficiario está hospitalizado por accidente o enfermedad cubiertos al finalizar la vigencia, se cubren exclusivamente gastos de hospitalización hasta el primero de estos eventos:
+
+- **8 días adicionales** desde el vencimiento;
+- agotamiento de la cobertura contratada;
+- alta médica dentro de esos 8 días.
+
+### Compra en destino, carencias y renovación
+
+- Si el voucher/pax id anterior ya venció al comprar, o se compra en destino, se aplican:
+  - **15 días de carencia** para gastos por COVID.
+  - **3 días de carencia** para cualquier otro gasto de la tabla de coberturas.
+  - Requiere autorización expresa de la Central de Servicios de Asistencia.
+- Si el Beneficiario ya se encuentra en destino y obtiene autorización para emitir un plan, el plan tendrá **5 días de carencia**.
+- Puede solicitarse un nuevo voucher/pax id por prolongación imprevista del viaje, antes del vencimiento del original y con pago al emitirlo, sujeto a aceptación de PAX.
+  - No puede renovarse si se utilizó cualquier servicio durante el primer voucher/pax id.
+  - El nuevo plan debe tener igual o mayor cobertura que el original.
+  - Debe solicitarse al agente emisor original o por el formulario web, si se compró en línea.
+  - El nuevo voucher/pax id no cubre inicio, seguimiento ni continuación de tratamientos o problemas surgidos antes o durante la vigencia del voucher/pax id anterior.
+  - Toda asistencia médica utilizada durante el primer voucher/pax id se considera **preexistencia** durante el segundo.
+
+## Alcance territorial y propósito del viaje
+
+- Cobertura mundial según el voucher/pax id adquirido.
+- Se excluye el **país de residencia habitual** del Beneficiario y el **país donde se emitió el plan**.
+- El viaje debe tener propósito turístico.
+- Se excluyen eventos derivados de trabajos o tareas de riesgo profesional, alta especialización, exposición a sustancias peligrosas, maquinaria pesada, gases, presión de aire, fluidos hidroneumáticos, habilidades físicas especiales u otras actividades que expongan la vida.
+- No se brinda asistencia a personas en situación migratoria o laboral ilegal, incluyendo trabajo no declarado o estudiantes que trabajen sin autorización local.
+
+## Requisitos para solicitar asistencia y reembolsos
+
+- Debe contactarse y obtener autorización de la Central de Servicios de Asistencia **antes** de incurrir en gastos o tomar iniciativas.
+- Si no se solicita o recibe autorización previa, no procede reembolso ni reclamo.
+- La emergencia debe ser reportada dentro de las **24 horas** de ocurrida, incluso si ya fue resuelta.
+- Si se está en altamar y no es posible comunicarse, debe reportarse dentro de las **24 horas** posteriores al desembarco en el primer puerto.
+- El incumplimiento del aviso dentro de plazo implica pérdida automática de derechos de reclamo o indemnización.
+- Debe aceptar las soluciones médicas y la repatriación cuando sea indicada; rechazar una repatriación recomendada implica pérdida de beneficios.
+- Debe entregar documentos que acrediten el caso, comprobantes originales de gastos, antecedentes médicos —incluidos los previos al viaje— y autorizaciones de acceso a historia clínica cuando sean requeridas.
+- El costo de llamadas a la Central puede reembolsarse contra comprobante o factura.
+
+### Reembolsos
+
+- La documentación debe presentarse dentro de los **30 días continuos** posteriores a la finalización de vigencia del voucher/pax id. Después no se aceptan documentos.
+- PAX tiene hasta **5 días continuos** desde la recepción para requerir documentos faltantes.
+- Con documentos completos, tiene hasta **15 días hábiles** para analizar y aprobar o rechazar el reembolso.
+- Si procede, el pago se efectúa dentro de los **15 días hábiles** posteriores a la recepción escrita de los datos completos para transferencia.
+- También se establece que toda reclamación debe formularse por escrito dentro de los **30 días continuos calendario** desde el fin de vigencia; vencido ese plazo, caducan los derechos no ejercidos.
+- Los cargos adicionales cobrados por el banco del Beneficiario son de su cargo.
+
+## Asistencia médica por accidente o enfermedad no preexistente
+
+Dentro del tope del voucher/pax id, cubre urgencias por accidente y enfermedad o condición médica aguda, imprevista y no preexistente:
+
+- consultas médicas;
+- especialistas, solo si son indicados y autorizados;
+- exámenes complementarios, solo si son indicados y autorizados;
+- internación en el centro más cercano, cuando sea prescrita;
+- intervenciones quirúrgicas de emergencia que no puedan postergarse al retorno;
+- terapia intensiva y unidad coronaria, previa autorización.
+
+No cubre cama ni alimentación hospitalaria para acompañantes.
+
+PAX puede elegir el tratamiento adecuado o repatriar al Beneficiario para tratamientos largos, cirugías programables o no urgentes. El rechazo de dicha solución implica pérdida de beneficios.
+
+## Asistencia médica por COVID
+
+- Requiere contacto obligatorio con la Central, que coordina telemedicina y, si corresponde, consulta médica bajo protocolos locales.
+- Cubre gastos médicos hasta el tope de COVID indicado en voucher/pax id, incluyendo:
+  - hospitalización para estabilizar al Beneficiario;
+  - respirador mecánico, si es indicado por el Departamento Médico y médico tratante.
+- **No opera por reembolso.**
+- Hasta los **75 años**, el tope es igual a la cobertura por enfermedad no preexistente.
+- Para mayores de **75 años**, requiere compra de **Upgrade Asistencia médica COVID +75 años**, con máximo de **USD 10.000**, siempre que el plan sea igual o superior a **USD/EUR 30.000**.
+- No cubre cuarentena en hotel; solo gastos médicos.
+- El Upgrade COVID +75 años no cubre seguimiento ni continuación de tratamientos iniciados durante el primer voucher/pax id renovado.
+
+## Upgrade COVID — Cancelación y cuarentena
+
+Aplica solo si consta en voucher/pax id.
+
+### Cancelación por COVID
+
+- Puede cancelarse anticipadamente por diagnóstico positivo de COVID del Beneficiario, acompañante de viaje o familiar de primer grado de consanguinidad.
+- El voucher/pax id debe emitirse al menos **7 días** antes de la fecha de partida o inicio de vigencia, lo que suceda primero.
+
+### Beneficios
+
+- Hotel y alimentación hasta por **15 días**.
+- Traslado de un familiar por hospitalización, si el médico tratante autoriza visita hospitalaria o acompañamiento en hotel.
+- Diferencia de tarifa o penalidad por viaje de regreso retrasado o anticipado del titular.
+- Cancelación e interrupción por asistencia intrahospitalaria de COVID o diagnóstico positivo que impida viajar en las fechas previstas.
+- Telemedicina durante aislamiento obligatorio.
+- Telepsicología o soporte emocional.
+
+### Condiciones y limitaciones
+
+- Requiere informe médico que indique autoaislamiento.
+- Hotel cubierto por reserva: si dos o más personas comparten habitación y son diagnosticadas, se reembolsa una sola reserva, no una habitación por persona.
+- Los gastos de hotel por cuarentena se cubren solo después de finalizar la reserva de hotel ya pagada.
+- No aplica a mayores de **85 años**.
+- No cubre cancelación por cierre de fronteras del gobierno de origen o destino.
+- No hay reembolso si hotel, aerolínea u operador ofrece reprogramación, crédito, fechas abiertas u otra solución, incluso si el Beneficiario la rechaza.
+- Se excluyen eventos ocurridos antes de la emisión.
+- Para un mismo evento que afecte más de una reserva o titular, la responsabilidad máxima global es **USD 40.000** por siniestro. Si las indemnizaciones exceden ese monto, se pagan a prorrata.
+
+## Enfermedades preexistentes y crónicas
+
+- Las enfermedades preexistentes, crónicas o recurrentes están excluidas, incluso si eran desconocidas o se manifiestan por primera vez durante el viaje, salvo que el plan o upgrade incluya expresamente esta cobertura.
+- La cobertura excepcional de preexistencias cubre únicamente atención médica primaria de un **episodio agudo, impredecible o descompensación** que no pueda aplazarse hasta el regreso.
+- PAX puede decidir el tratamiento o repatriar para evolución prolongada, cirugía programada o no urgente. El rechazo de la repatriación implica pérdida de beneficios.
+- No cubre inicio o continuación de tratamientos, procedimientos diagnósticos, investigación o conducta terapéutica no vinculados al episodio agudo e impredecible.
+- Se excluyen enfermedades de transmisión sexual, incluyendo sífilis, gonorrea, herpes genital, clamidia, VPH, tricomoniasis, VIH y SIDA.
+- No cubre diálisis, trasplantes, oncología, tratamiento psiquiátrico, audífonos, lentes, lentes de contacto, puentes dentales, marcapasos, desfibriladores implantables, respiradores externos, dispositivos implantables ni equipos desechables específicos.
+- Se excluyen condiciones causadas por drogas, estupefacientes, medicamentos tomados sin receta o alcoholismo, y lesiones sufridas durante actos ilícitos.
+- Para acceder a esta cobertura:
+  - debe seguir indicaciones médicas y medicamentos prescritos;
+  - si padece cáncer, enfermedad cardíaca, pulmonar crónica o hepática crónica, debe obtener antes del viaje certificación escrita de su médico personal que confirme aptitud para viajar, destino, duración y actividades;
+  - no puede iniciar viaje tras diagnóstico terminal;
+  - debe haber permanecido estable por más de **12 meses**.
+- No hay cobertura si el viaje tuvo como propósito tratar una condición crónica o preexistente en el extranjero.
+
+### Upgrade Extra Asistencia médica por enfermedad preexistente
+
+- Aplica hasta el monto indicado en voucher/pax id.
+- No cubre seguimiento ni continuación de tratamientos iniciados durante el primer voucher/pax id renovado.
+- La cobertura no puede exceder **USD 10.000**.
+- Edad máxima para este beneficio: **74 años**.
+
+## Medicamentos
+
+- Cubre medicamentos recetados por el médico tratante autorizado, dentro del tope del plan.
+- Los medicamentos autorizados y pagados por el Beneficiario se reembolsan al retornar al país de origen, contra comprobantes originales, informe médico con diagnóstico y receta médica.
+- La falta de estos documentos puede impedir el reembolso.
+- No cubre medicamentos para enfermedades preexistentes, mentales, psíquicas o emocionales.
+- No cubre anticonceptivos orales o inyectables, dispositivos intrauterinos ni otro método de planificación familiar.
+- Las prescripciones para recuperación inicial de síntomas se autorizan solo por los primeros **30 días** de tratamiento.
+
+## Odontología de urgencia
+
+- Cubre urgencias odontológicas por trauma, accidente o infección, limitadas al alivio del dolor o extracción de la pieza afectada por infección o trauma.
+- Excluye tratamientos de conducto, cambios de calzas, coronas, prótesis, sellamientos, limpiezas, diseños de sonrisa y otros tratamientos no expresamente incluidos.
+
+## Prótesis y ortesis
+
+- Cubre, dentro del límite del plan, órtesis y prótesis requeridas inmediatamente tras un accidente durante viaje internacional, cuando el tratamiento no pueda diferirse al retorno y sea previamente autorizado.
+- Deben ser consecuencia de una intervención quirúrgica y permitir superar el evento agudo y súbito.
+
+## Asistencia psicológica
+
+- Línea de apoyo psicológico 24 horas ante repatriación sanitaria, fallecimiento de familiar o catástrofe natural que afecte al Beneficiario durante el viaje.
+- No sustituye atención presencial de psicólogo o psiquiatra, ni sirve para diagnóstico o automedicación.
+
+## Deportes
+
+### Deportes amateur
+
+Cubre, cuando se practiquen recreativamente o como aficionado:
+
+- deportes ecuestres, de nieve, de equipo, fuerza, invierno, artes marciales, campeonatos de tiro en rangos regulados;
+- deportes acuáticos, esquí, surf, kitesurf recreativo, buceo recreativo hasta **15 metros**, natación, patinaje y snowboard.
+
+Se excluyen lesiones por práctica profesional, torneos o competencias.
+
+### Upgrade Extra Deportes
+
+Cubre accidentes derivados de práctica recreativa de alto riesgo, competencias o prácticas profesionales, hasta el tope del upgrade, para:
+
+- esquí acuático, fútbol, ciclismo de velocidad en pista, curling, patinaje artístico, canotaje en canales ingleses, buceo autónomo, maratón, gimnasia artística, pony trekking, parascending, roller hockey, cabalgata libre, patinaje en hielo, hockey sobre césped, canotaje niveles 3 y 4, pesca con anzuelo en aguas costeras profundas, rugby amateur, artes marciales, esquí alpino, fútbol galés, hockey sobre hielo, patinaje de velocidad, tobogganing, montañismo, bobsleigh, alpinismo, roller derby, salto ecuestre, carrera y competencia de caballos, gimnasia en trampolín, rafting niveles menores a 5, esquí de fondo y surf.
+
+Edad mínima: **15 años**. Edad máxima: **65 años**.
+
+### Upgrade Deportes Extremos
+
+Cubre accidentes por práctica recreativa de alto riesgo, competencias o prácticas profesionales, hasta el tope del upgrade, para:
+
+- paracaidismo, parapente, esquí acrobático, esquí alpino, luge, esquí fuera de pista, rafting sobre nivel 5, canotaje nivel 5, alpinismo en montaña de hielo, motociclismo, automovilismo, rugby profesional, BMX, ciclomontañismo, heli-skiing, parktour, wingsuit flying y boxeo.
+
+Edad mínima: **15 años**. Edad máxima: **65 años**.
+
+## Embarazo
+
+### Complicaciones de embarazo
+
+- Cubre únicamente consulta de emergencia desde la semana **13** hasta la semana **26**.
+- No cubre exámenes ni controles rutinarios ni todas las complicaciones resultantes durante y después del embarazo.
+- Edad mínima: **19 años**. Edad máxima: **42 años**.
+
+### Upgrade Extra Futura Mamá
+
+- Disponible para embarazadas de hasta **32 semanas de gestación**, con pago adicional.
+- Vigencia máxima: **30 días** desde el inicio del viaje al exterior.
+- Cubre emergencias durante el viaje, controles y ecografías de urgencia, enfermedades derivadas del embarazo, partos de emergencia por enfermedad o accidente que ponga en riesgo la vida de madre o hijo, abortos y asistencia médica derivada del embarazo.
+- Edad mínima: **19 años**. Edad máxima: **45 años**.
+
+Excluye:
+
+- controles, ecografías, consultas o estudios rutinarios;
+- complicaciones durante y después del embarazo;
+- parto o cesárea normales y a término;
+- gastos médicos del recién nacido;
+- viajes cuyo propósito sea atender el parto en el exterior;
+- vouchers emitidos después de la semana **32** de embarazo.
+
+## Hotel por convalecencia
+
+- Requiere hospitalización mínima de **5 días** y reposo obligatorio indicado por médicos de la Central, en acuerdo con el médico tratante.
+- Cubre exclusivamente habitación de hotel del Beneficiario, sin alimentación, lavandería, minibar, llamadas u otros gastos.
+- Máximo **USD 150 por día**, sin exceder el tope del voucher/pax id.
+- No cubre acompañantes.
+- No aplica si la internación fue por enfermedad o condición preexistente.
+
+## Traslado sanitario y repatriación sanitaria
+
+- Requiere solicitud y autorización previa de la Central.
+- Cubre traslado al centro de salud más cercano por el medio que determine el Departamento Médico.
+- La repatriación sanitaria traslada al Beneficiario al aeropuerto de ingreso del país de residencia habitual y donde debió emitirse el voucher/pax id.
+- Debe ser autorizada y justificada médica y científicamente por PAX.
+- Si el Beneficiario o familiares organizan el traslado por cuenta propia sin autorización escrita, PAX no asume costos ni responsabilidades.
+- La repatriación se realiza, inicialmente, por el medio disponible más conveniente o en vuelo comercial clase turista, sujeto a disponibilidad.
+- Cubre diferencia de fecha del pasaje o nuevo pasaje si el original no permite cambios, y traslado compatible con estado de salud desde internación hasta residencia, incluyendo ambulancia, camilla, silla de ruedas, caminador o acompañamiento médico cuando sea autorizado.
+- No cubre repatriación por preexistencias o exclusiones generales, salvo planes que contemplen preexistencias.
+- Aplica exclusivamente dentro de vigencia del voucher/pax id.
+
+## Repatriación funeraria
+
+- Ante fallecimiento por evento no excluido durante vigencia, cubre hasta el tope del plan:
+  - féretro simple obligatorio para transporte internacional;
+  - trámites administrativos;
+  - transporte del cuerpo hasta el punto de ingreso al país de residencia habitual.
+- Puede optarse por cremación y traslado de cenizas al país de residencia habitual.
+- Excluye féretro definitivo, trámites funerarios, traslados dentro del país de residencia, inhumación y regreso de familiares acompañantes.
+- No aplica por suicidio, alcohol, drogas, enfermedad preexistente, crónica o recurrente.
+
+## Familiar acompañante y acompañamiento de dependientes
+
+### Estadía y traslado de familiar
+
+- Si el Beneficiario viaja solo y su hospitalización supera **10 días**, cubre pasaje aéreo clase turista, sujeto a disponibilidad, para un familiar.
+- Si figura en la tabla de beneficios, cubre hotel para el familiar hasta **USD 100 por día**, hasta el tope del voucher/pax id, por máximo **7 días** o hasta el alta, lo que ocurra primero.
+- Solo hospedaje simple; excluye restaurante, lavandería, telefonía, minibar, alimentación en habitación u otros gastos.
+
+### Acompañamiento de menores y mayores
+
+- Si el Beneficiario es única compañía de menores de **15 años** o mayores de **75 años**, también Beneficiarios PAX, y queda imposibilitado de cuidarlos por accidente o enfermedad confirmados por la Central, se organiza el regreso de esas personas a su domicilio habitual en el país de origen.
+
+## Regreso anticipado o retrasado
+
+### Por enfermedad, accidente o fallecimiento familiar
+
+- Cubre penalidad, diferencia de tarifa o nuevo pasaje clase turista/económica para regreso del Titular a domicilio permanente cuando:
+  - su pasaje ida y vuelta tiene tarifa reducida, fecha fija o limitada; y
+  - no puede respetar la fecha por enfermedad o accidente, con asistencia médica autorizada por PAX.
+- También cubre regreso anticipado por fallecimiento, en el país de residencia habitual, de padre, cónyuge, hijo/a o hermano/a residente.
+- Las circunstancias deben acreditarse y ser comprobadas por PAX.
+- Requiere autorización previa para reembolsar gastos pagados por el Titular o terceros.
+- Solo opera dentro de vigencia del voucher/pax id.
+
+### Por siniestro grave en domicilio
+
+- Cubre diferencia de tarifa o nuevo pasaje clase turista al aeropuerto más cercano al hogar en país de residencia, por incendio, explosión, inundación, robo con daños y violencia en domicilio.
+- Requiere que no haya otra persona que pueda ocuparse de la situación, que el pasaje original no permita cambio gratuito y que se presente denuncia policial original dentro de las **24 horas** del suceso.
+- Requiere comunicación y autorización de la Central.
+
+## Demora, cancelación o pérdida de vuelo
+
+### Vuelo demorado o cancelado
+
+- Si el vuelo se demora más de **6 horas consecutivas** respecto de lo programado y no existe transporte alternativo, reembolsa hotel, comidas y comunicaciones hasta el tope contratado.
+- Requiere comprobantes originales y certificado de la aerolínea que acredite demora o cancelación.
+- No aplica:
+  - en aeropuertos del país de residencia habitual;
+  - a pasajes sujetos a disponibilidad de espacio;
+  - si la cancelación deriva de quiebra o cese de servicios de la aerolínea.
+- Si no puede iniciar viaje o debe retrasar regreso por demora/cancelación, el voucher/pax id se extiende hasta **5 días** o hasta regresar al país de origen, lo que ocurra primero.
+
+### Quiebra de aerolínea
+
+- Si la aerolínea de ida y vuelta se declara en quiebra y no puede asegurar el regreso, cubre nuevo pasaje clase económica al país de origen, siempre que la aerolínea no resuelva la situación.
+- La quiebra debe certificarse por autoridades competentes del país donde se encuentre el Beneficiario.
+
+### Pérdida de vuelo por cualquier motivo
+
+- Para pérdida de conexión internacional o vuelo directo por causas distintas de demora o cancelación de aerolínea, cubre penalidades, nuevos pasajes, alimentación, llamadas y hotel hasta el límite contratado.
+- Puede aplicar a vuelos dentro del país de residencia, salvo vuelos iniciados en la ciudad de residencia habitual o a menos de **100 km** de ella.
+- Debe notificarse a PAX el mismo día y desde el aeropuerto donde ocurrió la pérdida de vuelo.
+
+## Sustitución de ejecutivo
+
+- Si el Beneficiario está en viaje de negocios y es internado por emergencia médica grave que le impida continuar su cometido profesional, cubre pasaje clase turista —sujeto a disponibilidad— para el sustituto designado por su empresa.
+- Cubre hotel del sustituto hasta **USD 80 por día** por máximo **5 días**.
+
+## Transferencia de fondos y asistencia legal
+
+### Transferencia de fondos y fianza
+
+- Ante necesidad imperiosa e imprevista, PAX gestiona entrega de fondos hasta el límite aplicable, previo depósito del monto en oficina PAX.
+- Si el Beneficiario es encarcelado por accidente de tránsito, gestiona transferencia para fianza penal, previo depósito familiar.
+- PAX solo asume el valor de la transferencia.
+- Estos beneficios se aplican **una sola vez**, sin importar la vigencia del voucher/pax id.
+
+### Asistencia legal por accidente de tránsito
+
+- Cubre honorarios de defensa civil, criminal o penal del Beneficiario, hasta el tope del plan, por imputación o exculpación de responsabilidad en accidente de tránsito.
+
+## Equipaje y documentos
+
+### Documentos, equipaje y efectos personales
+
+- PAX asesora para denuncias de robo o extravío de equipaje, efectos personales, documentos de viaje y tarjetas de crédito, así como para su recuperación.
+- La localización de equipajes consiste en asesoría para denuncia y trámite.
+
+### Daño de equipaje
+
+- Cubre daño de maletas que exponga el contenido o viole cerraduras, hasta el tope del producto.
+- Debe ocurrir entre embarque y entrega tras desembarque.
+- Debe informarse a la Central dentro de las **24 horas**.
+- Requiere denuncia de aerolínea o naviera y comprobantes originales de reparación o reposición.
+- Aplica por bulto o carga, no por persona.
+
+### Demora en devolución de equipaje
+
+- Reembolsa compras de primera necesidad realizadas durante la demora, según tope del plan.
+- Requiere reclamo a aerolínea, aviso a Central y número **PIR**.
+- Opera solo si el equipaje no se localiza dentro de **6 horas** desde el arribo. El plazo termina con la localización, no con la entrega física.
+- No aplica en conexiones ni vuelos de regreso al país de origen o residencia habitual.
+- Si luego se declara pérdida total, se descuenta del beneficio de pérdida de equipaje lo reembolsado por demora.
+- Opera por reembolso, previa autorización, y aplica por bulto o carga, no por persona.
+- Deben presentarse PIR, comprobantes de compras y itinerario original.
+
+### Pérdida de equipaje
+
+- Compensación complementaria hasta el tope del voucher/pax id.
+- Requiere:
+  - denuncia a aerolínea y Central antes de salir del aeropuerto;
+  - pérdida durante vuelo regular internacional;
+  - equipaje registrado, etiquetado, despachado y transportado en bodega;
+  - aceptación de responsabilidad e indemnización previa de la aerolínea;
+  - comprobante de pago de indemnización de la aerolínea.
+- No cubre:
+  - equipaje de mano o cabina;
+  - vuelos nacionales, domésticos en el exterior, chárter, fletados, privados, militares o sin itinerario regular publicado;
+  - pérdidas en transporte terrestre;
+  - faltantes parciales.
+- La compensación es para un solo bulto completo faltante y un solo Beneficiario afectado. Si el bulto pertenece a varios, se prorratea.
+- Se paga solo en el país donde se compró la asistencia.
+- La indemnización PAX es la diferencia entre lo pagado por la aerolínea y el límite del plan. No se paga si la indemnización de la aerolínea iguala o supera el límite.
+- Aplica por bulto o carga, no por persona.
+- Requiere PIR original, documento o pasaporte, voucher, comprobante original de indemnización de aerolínea y pasajes.
+
+## Cancelación Multi Causa o interrupción por evento múltiple
+
+- Disponible solo si figura expresamente en voucher/pax id y únicamente para viajes internacionales.
+- Cubre penalidades por cancelación anticipada de tours, paquetes, excursiones, pasajes aéreos y cruceros organizados por tour operador profesional acreditado, hasta el tope contratado.
+- Requisitos:
+  - voucher emitido al menos **7 días** antes de la partida o inicio de vigencia, lo que ocurra primero;
+  - plan contratado antes o hasta **72 horas** posteriores al primer pago de los servicios turísticos cancelables;
+  - aviso a Central dentro de **24 horas** del evento;
+  - cancelación inmediata con agencia, crucero, operador o prestador para no incrementar la penalidad;
+  - documentación exigida presentada dentro de **30 días calendario** posteriores al fin de vigencia;
+  - también se indica un plazo de **30 días continuos** desde la fecha del evento para presentar documentación completa.
+- En planes Anuales Multiviaje, aplica una sola vez y solo al viaje inicial.
+- La vigencia de este beneficio comienza al contratar el plan y termina al inicio de vigencia del voucher/pax id.
+- No aplica a mayores de **74 años**.
+
+### Causas cubiertas al 100% del tope
+
+- Fallecimiento, accidente o enfermedad grave no preexistente del Beneficiario o de cónyuge, padres, hijos o hermanos.
+- Convocatoria como parte, testigo o jurado judicial.
+- Incendio, robo, hurto o fuerza de la naturaleza que deje inhabitable la residencia habitual o local profesional.
+- Cuarentena médica por suceso accidental.
+- Despido laboral comprobado posterior a la contratación.
+- Convocatoria de emergencia para servicio militar, médico o público.
+- Epidemia, desastre natural o cenizas volcánicas; para productos Crucero no cubre cancelación por cenizas volcánicas.
+- Cancelación de acompañante que comparte habitación o cabina, o familiar de primer grado, siempre que posea plan de asistencia en las mismas condiciones y cancele por causa cubierta.
+- Agudización imprevista de preexistencia del Beneficiario o familiar de primer grado, si permaneció estable y sin episodios durante al menos **6 meses** previos al viaje.
+- Complicaciones de embarazo.
+- Cancelación de boda.
+- Entrega de niño en adopción.
+- Parto de emergencia.
+
+### Causas cubiertas al 70% del tope
+
+- Secuestro comprobable y de conocimiento público del Beneficiario o familiar directo.
+- Cancelación de vacaciones por disposición de la empresa.
+- Cambio de trabajo.
+- No aprobación de visa para destino, si el suplemento se compra al menos **72 horas** antes de la cita consular. No cubre costo de trámites consulares ni visa.
+
+## Upgrade Protección de Dispositivos
+
+- Cubre pérdida, robo o hurto de cámaras, filmadoras, teléfonos inteligentes, tabletas y computadores, hasta el tope contratado.
+- Requiere, según corresponda:
+  - denuncia policial dentro de **24 horas**;
+  - denuncia del hotel si ocurrió allí;
+  - factura de compra o declaración aduanera anterior al evento;
+  - PIR o reporte del transportista si ocurrió bajo su custodia;
+  - factura de reposición por equipo de la misma marca y referencia, posterior a la denuncia.
+- No es acumulable con otros beneficios.
+
+## Upgrade Objetos Personales
+
+- Cubre robo de pertenencias personales o equipaje durante el viaje y gastos de primera necesidad, hasta el tope contratado.
+- Sublímite: hasta **USD 250** por objeto de valor, juego o par.
+- Incluye pérdida de medicamento o equipo médico que el Departamento Médico considere necesario y vital para la salud.
+- Requiere denuncia policial dentro de **24 horas**, denuncia del hotel si corresponde, comprobante de compra o declaración aduanera, PIR/reporte de transportista si aplica y comprobantes de compras de primera necesidad posteriores a la denuncia.
+
+Excluye:
+
+- robo desde vehículo estacionado, salvo que los objetos estén en baúl cerrado y fuera de vista, o exista evidencia de fuerza o violencia;
+- equipaje desatendido, salvo en habitación de hotel, lugar seguro y con evidencia de entrada forzada;
+- sillas de ruedas, coches de bebé, triciclos, bicicletas, motocicletas y motos de agua;
+- lentes de contacto, prótesis dentales y audífonos;
+- sellos, documentos, mercancías comerciales y muestras;
+- retención por autoridades aduaneras;
+- casos sin precauciones de seguridad necesarias.
+
+No es acumulable con otros beneficios.
+
+## Upgrade Asistencia médica para mascotas
+
+- Disponible para perros y gatos; vigencia igual al voucher/pax id del propietario, con máximo de **90 días naturales**.
+- Cubre urgencias veterinarias por accidente o enfermedad no preexistente: consultas, medicamentos, pruebas diagnósticas e intervenciones quirúrgicas.
+- En caso de fallecimiento, cubre repatriación funeraria de la mascota: féretro obligatorio para transporte internacional, trámites administrativos y traslado hasta el país de residencia habitual del propietario indicado en el plan.
+- Solo cubre una mascota por persona.
+
+### Requisitos
+
+- Perros o gatos de al menos **4 meses** y no mayores de **8 años**.
+- Cartilla de vacunación completa y vigente; menores de un año deben acreditar vacunas de refuerzo.
+- Mascota sana al iniciar viaje.
+- Desparasitación interna y externa.
+- Cumplimiento de normas y requisitos legales para traslado internacional.
+
+### Exclusiones particulares
+
+- Controles, exámenes, consultas o estudios no urgentes.
+- Vacunas y desparasitación.
+- Enfermedades por falta de vacunas o desparasitación.
+- Mascotas en gestación, enfermas al inicio del viaje o bajo tratamiento médico.
+- Mascotas menores de **4 meses** y mayores de **12 años**.
+- Falta de cartilla de vacunación completa y vigente.
+- Otras exclusiones del contrato principal.
+
+## Exclusiones generales relevantes
+
+Se excluyen de todos los servicios y beneficios, salvo cobertura expresa aplicable:
+
+- enfermedades preexistentes, crónicas, recurrentes, sus agudizaciones, secuelas y consecuencias;
+- tratamientos o intervenciones no autorizados por la Central;
+- tratamientos homeopáticos, acupuntura, quinesioterapia, curas termales, podología, manicura y pedicura;
+- eventos derivados de actos criminales, ilegales, dolosos, peleas, riñas, vandalismo, tumultos o participación activa en huelgas;
+- consumo o administración intencional de drogas, narcóticos, alcohol o medicamentos sin orden médica;
+- prótesis, órtesis, prótesis dentales, lentes, audífonos, sillas de ruedas, muletas y anteojos, salvo cobertura específica autorizada;
+- entrenamientos, prácticas, competencias deportivas profesionales o amateur y deportes peligrosos, de riesgo o extremos no cubiertos expresamente;
+- embarazo, partos, abortos, pérdidas, controles ginecológicos, exámenes relacionados y complicaciones durante o después del embarazo, salvo cobertura específica aplicable;
+- enfermedades mentales;
+- VIH, SIDA, enfermedades e infecciones de transmisión sexual;
+- catástrofes, desastres naturales, terremotos, tsunamis, tormentas, huracanes, inundaciones, radiación nuclear, radioactividad y eventos extraordinarios;
+- suicidio, intento de suicidio, autolesiones, imprudencia grave o irresponsabilidad manifiesta;
+- guerra, invasión, terrorismo, hostilidades, guerra civil, rebelión, insurrección, motines, manifestaciones, alteración grave del orden público y países en guerra civil o extranjera;
+- chequeos rutinarios, preventivos, pruebas de esfuerzo, controles, exámenes para determinar preexistencias y estudios diagnósticos no autorizados;
+- transporte del Beneficiario entre hotel o ubicación y centro médico, salvo autorización expresa de la Central;
+- enfermedades derivadas de deformaciones congénitas;
+- accidentes en aeronaves no destinadas ni autorizadas para transporte público, incluyendo vuelos privados o fletados;
+- enfermedades endémicas, pandémicas o epidémicas cuando no se sigan restricciones de viaje, profilaxis o vacunación indicadas por autoridades sanitarias;
+- trastornos menstruales, adelantos, retrasos, sangrados o flujos;
+- enfermedades hepáticas, incluyendo cirrosis y abscesos;
+- hernias y sus consecuencias;
+- secuestro o intento de secuestro;
+- riesgos profesionales, lesiones por esfuerzo repetitivo, enfermedades osteomusculares laborales y trauma continuado;
+- accidentes como conductor o pasajero de vehículos, bicicletas, motocicletas o velomotores sin licencia, casco o seguro;
+- fisioterapia por accidentes laborales, tareas repetitivas o enfermedades crónicas/degenerativas. Solo cubre fisioterapia por accidente no laboral, previa autorización, si puede mejorar la condición y por máximo **10 sesiones**;
+- viajes cuyo propósito sea tratar una enfermedad de base en el extranjero.
+
+## No acumulación, otras coberturas y subrogación
+
+- PAX no presta servicios ni reembolsa gastos si el Beneficiario solicita o ha solicitado por el mismo problema prestaciones a otra empresa, antes, durante o después de solicitarlas a PAX.
+- PAX queda subrogada en derechos y acciones contra terceros responsables, transportistas, aseguradoras u otras compañías que cubran el mismo riesgo, hasta el monto desembolsado.
+- El Beneficiario debe reembolsar a PAX las sumas recibidas de responsables o aseguradoras por el mismo evento, hasta el importe asumido por PAX.
+- Debe formalizar la subrogación o cesión dentro de **3 días calendario** desde que sea requerido; si no colabora, PAX queda eximida de pagar gastos de asistencia.
+- PAX puede exigir devolución de gastos pagados indebidamente, por servicios no contemplados o fuera de vigencia.
+
+## Fuerza mayor
+
+- PAX y su red de prestadores no responden por retrasos o incumplimientos derivados de fuerza mayor, incluyendo catástrofes naturales, huelgas, guerras, invasiones, sabotaje, hostilidades, rebelión, terrorismo, manifestaciones, radioactividad, interrupciones de comunicaciones u otros eventos fuera de su control.
+- Una vez superada la contingencia, PAX ejecutará sus obligaciones en el menor plazo posible, si la asistencia aún se justifica.
+
+
+## VOUCHERS COMPLETOS DEL LOTE 1/1
+# Voucher completo: PAX - Basic.md
+
+# **PAX ID / VOUCHER: S000X83**
+
+## **PLAN:** BASIC PAX
+
+**Name/ Nombre:** Hector Fernando
+
+**Last Name/ Apellido:** Espejo Sverlij
+
+**Modality / Modalidad:** Daily / Diaria
+
+**Country of residence/ País de Residencia:** Chile
+
+**Validity/ Vigencia:** 25/10/2024 - 09/11/2024
+
+**DOB/ Fecha de nacimiento:** 31/07/1955
+
+**Date of Issue/ Fecha de emisión:** 24/10/2024 16:38pm
+
+**Destination/ Destino:** North America \*1
+
+**Travel ID/ Documento de viaje:** 7.282.923-9
+
+**Phone number/ Teléfono:** +56999690265
+
+**(\*1)** Valid for use in all countries except country of residence
+
+
+### **BASIC PAX**
+
+| Asistencia |                 | Médica        |                |                   |              |            |                           |                   |                                      |
+|------------|-----------------|---------------|----------------|-------------------|--------------|------------|---------------------------|-------------------|--------------------------------------|
+| Monto      | maximo          | POR           | EVENTO         |                   |              |            |                           | USD/EUR           | 30.000                               |
+| Asistencia |                 | medica en     | caso de        | accidente         | y/o          | enfermedad | no preexistente           | (incluye Covid)   |                                      |
+|            |                 |               |                |                   |              |            |                           | USD/EUR           | 30.000                               |
+| Asistencia |                 | médica por    | enfermedad     |                   | preexistente | o          | crónica hasta             | USD/EUR           | 6.000                                |
+| Atención   | por             | especialistas |                |                   |              |            |                           | Incluye           | contacto con el pediatra de cabecera |
+| Días       | complementarios |               | por            | internación hasta |              |            |                           | 8 días            |                                      |
+|            | Medicamentos    |               | ambulatorios   | hasta             |              |            |                           | USD/EUR           | 800                                  |
+|            | Medicamentos    | en            | caso de        | hospitalización   |              |            |                           | Incluido          | en Asistencia médica                 |
+|            | Odontología de  | urgencia      | hasta          |                   |              |            |                           | USD/EUR           | 300 (USD/EUR 100 por pieza)          |
+| Protésis   | y ortesis       | hasta         |                |                   |              |            |                           | USD/EUR           | 1.000                                |
+| Asistencia |                 | psicológica   |                |                   |              |            |                           | Incluido          |                                      |
+| Gastos     | médicos         | por           | lesiones       | en práctica       | de           | deportes   | Amateur hasta             | USD/EUR           | 5.000                                |
+| Gastos     | médicos         | por           | complicaciones | de                | embarazo     |            | (Incluido hasta la semana | 26) hasta USD/EUR | 5.000                                |
+| Gastos     | de hotel        | por           | convalecencia  | hasta             |              |            |                           | USD/EUR           | 500 (Máximo por día USD/EUR 150)     |
+|            | Telemedicina    |               |                |                   |              |            |                           | Incluido          |                                      |
+| Salud      | Emocional       |               |                |                   |              |            |                           | Incluido          |                                      |
+| Traslado   | sanitario       | y/o           | repatriación   | sanitaria         |              |            |                           | Incluido          |                                      |
+|            | Repatriación o  | traslado      | funerario      |                   |              |            |                           | Incluido          |                                      |
+| Traslado   | de un           | familiar      |                |                   |              |            |                           | Incluido          |                                      |
+| Estadia    | de un           | familiar      | hasta          |                   |              |            |                           | USD/EUR           | 400 (Máximo por día USD/EUR 100)     |
+|            | Acompañamiento  | de            | menores        | de 15 años        | y/o          | mayores    | de 75 años                | Incluido          |                                      |
+| Regreso    | anticipado      |               | por enfermedad | o                 | accidente    | grave      | del beneficiario          | Incluido          |                                      |
+| Regreso    | anticipado      |               | por            | fallecimiento de  | familiar     |            |                           | Incluido          |                                      |
+| Regreso    | anticipado      |               | por siniestro  | grave en          | el           | domicilio  |                           | Incluido          |                                      |
+| Gastos     | por             | vuelo         | demorado o     | cancelado         | hasta        |            |                           | USD/EUR           | 300                                  |
+|            | Repatriación    | por quiebra   | de la          | compañía          | aérea        |            |                           | Incluido          |                                      |
+| Pérdida    | de vuelo        | por           | cualquier      | motivo hasta      |              |            |                           | USD/EUR           | 50                                   |
+|            | Sustitución de  | ejecutivo     |                |                   |              |            |                           |                   |                                      |
+|            |                 |               |                |                   |              |            |                           | Traslado          | y gastos de hotel hasta USD/EUR 80   |
+|            |                 |               |                |                   |              |            |                           | (Máximo           | 5 días)                              |
+|            | Transferencia   | de            | fondos y       | transferencia     | de fondos    | para       | fianza legal en caso      | de accidente      |                                      |
+| de         | tránsito hasta  |               |                |                   |              |            |                           |                   |                                      |
+|            |                 |               |                |                   |              |            |                           | USD/EUR           | 3.000                                |
+| Asistencia | legal           | por           | accidente      | de tránsito       | hasta        |            |                           | USD/EUR           | 3.000                                |
+| Asistencia | en              | caso de       | robo o         | extravió de       | documentos   |            |                           | Incluido          |                                      |
+|            | Localización    | de            | equipajes      |                   |              |            |                           | Incluido          |                                      |
+|            | Compensación    | por           | daño de        | equipaje hasta    |              |            |                           | USD/EUR           | 50                                   |
+|            | Compensación    | por           | demora en      | la devolución     | del          | equipaje   | (Más de 6 horas)          | hasta USD/EUR     | 150                                  |
+|            | Compensación    | por           | pérdida de     | equipaje          | hasta        |            |                           | USD/EUR           | 1.200                                |
+| Otros      | beneficios      |               |                |                   |              |            |                           |                   |                                      |
+|            | Cancelación     | multi         | causa (Incuye  | Cancelacion       | por          | Covid)     | hasta                     | USD/EUR           | 200                                  |
+| Monto      | máximo          | de            | cancelación    | multi causa       | por          | evento     | múltiple hasta            | USD/EUR           | 25.000                               |
+| Validez    | Territorial     |               |                |                   |              |            |                           | Mundial           | excepto país de residencia           |
+|            | Limitaciones    | por edad      |                |                   |              |            |                           | Válido            | para menores de 75 años              |
+| Vigencia   | máxima          | por           | viaje          |                   |              |            |                           | Hasta             | 120 días                             |
+
+### **BASIC PAX**
+
+| Medical    |                 | Assistance   |            |                 |                 |                   |                 |                         |                         |                                       |
+|------------|-----------------|--------------|------------|-----------------|-----------------|-------------------|-----------------|-------------------------|-------------------------|---------------------------------------|
+| Maximum    |                 | amount       | PER        | EVENT           |                 |                   |                 |                         | USD/EUR                 | 30.000                                |
+| Medical    | assistance      |              | in case    | of an           | accident        | or a              |                 | non-preexisting illness | condition               |                                       |
+| (includes  | Covid)          | up           | to         |                 |                 |                   |                 |                         |                         |                                       |
+|            |                 |              |            |                 |                 |                   |                 |                         | USD/EUR                 | 30.000                                |
+| Medical    | assistance      |              | due to     | pre-existing    |                 | illness/condition |                 | up to                   | USD/EUR                 | 6.000                                 |
+| Attention  | by              | selected     |            | specialists     |                 |                   |                 |                         | Includes                | contact with the family pediatrician  |
+|            | Complementary   | days         | for        | hospitalization | up              | to                |                 |                         | 8 days                  |                                       |
+|            | Prescripted     | medication   | up         | to              |                 |                   |                 |                         | USD/EUR                 | 800                                   |
+| Medicine   | or              | prescription |            | drugs in        | case of         |                   | hospitalization |                         | Included                | in Medical Assistance                 |
+| Dental     | emergency       |              | treatment  | up to           |                 |                   |                 |                         | USD/EUR                 | 300 (USD/EUR 100 per piece)           |
+|            | Prosthetics and |              | ortheses   | up to           |                 |                   |                 |                         | USD/EUR                 | 1.000                                 |
+|            | Psychological   |              | assistance |                 |                 |                   |                 |                         | Included                |                                       |
+| Medical    | expenses        |              | by         | amateur sports  | injuries        | up                | to              |                         | USD/EUR                 | 5.000                                 |
+| Medical    | expenses        |              | due to     | pregnancy       |                 | complications     |                 | (up to 26 weeks         | pregnant) up to USD/EUR | 5.000                                 |
+| Hotel      | expenses        | during       |            | convalescence   | up to           |                   |                 |                         | USD/EUR                 | 500 (Maximum per day USD/EUR 150)     |
+|            | Telemedicine    |              |            |                 |                 |                   |                 |                         | Included                |                                       |
+| Emotional  | Health          |              |            |                 |                 |                   |                 |                         | Included                |                                       |
+| Sanitary   | Transfer        |              | and/or     | Sanitary        | repatriation    |                   |                 |                         | Included                |                                       |
+| Funerary   | Transfer        |              | and/or     | Repatriation    |                 |                   |                 |                         | Included                |                                       |
+|            | Transportation  | of a         | family     | member          |                 |                   |                 |                         | Included                |                                       |
+| Hotel      | stay for        | a family     |            | member due      | to              | beneficiary       |                 | medical emergency up    | to USD/EUR              | 400 (Maximum per day USD/EUR 100)     |
+| Minors     | or elderly      |              | people     | escort          |                 |                   |                 |                         | Included                |                                       |
+| Anticipate | return          | due          | to         | sickness        | or accident     | of                | the             | beneficiary             | Included                |                                       |
+| Anticipate | return          | due          | to a       | family          | member          | deceased          |                 | event                   | Included                |                                       |
+| Anticipate | return          | by           | serious    |                 | damage/disaster | at                | the             | place of residence      | Included                |                                       |
+|            | Compensation    | due          | to         | delayed or      | cancelled       | flight            | up              | to                      | USD/EUR                 | 300                                   |
+|            | Repatriation in | case         | of         | airline         | bankruptcy      |                   |                 |                         | Included                |                                       |
+| Missed     | flight          | for any      | reason     | up to           |                 |                   |                 |                         | USD/EUR                 | 50                                    |
+|            | Substitution of |              | business   | executive       |                 |                   |                 |                         |                         |                                       |
+|            |                 |              |            |                 |                 |                   |                 |                         | Transfer                | and hotel expenses up to USD/EUR 80   |
+|            |                 |              |            |                 |                 |                   |                 |                         |                         | (Maximum 5 days)                      |
+| Funds      | transfer        | and          | transfer   | of bail         | fund in         | case              | of              | traffic accident up to  | USD/EUR                 | 3.000                                 |
+| Legal      | assistance      | due          | to a       | car accident    | up              | to                |                 |                         | USD/EUR                 | 3.000                                 |
+|            | Assistance in   | the          | event of   | lost or         | stolen          | documents         |                 |                         | Included                |                                       |
+| Luggage    | location        |              |            |                 |                 |                   |                 |                         | Included                |                                       |
+|            | Compensation    | for          | luggage    | damage          | up to           |                   |                 |                         | USD/EUR                 | 50                                    |
+| Expenses   | for             | essential    |            | articles due    | to lugagge      |                   | delays          | (More than 6 hours)     | up to USD/EUR           | 150                                   |
+|            | Compensation    | for          | total      | and definitive  | loss            | of                | luggage         | up to                   | USD/EUR                 | 1.200                                 |
+| Other      | benefits        |              |            |                 |                 |                   |                 |                         |                         |                                       |
+| Multi      | cause           | Cancellation |            | (Includes       | Cancellation    |                   | due             | to COVID) up to         | USD/EUR                 | 200                                   |
+| Multi      | cause           | Cancellation |            | or interruption | due             | to                | multiple        | events up to            | USD/EUR                 | 25.000                                |
+|            | Geographic      | Coverage     |            |                 |                 |                   |                 |                         |                         | Worldwide except country of residence |
+|            | Limitations by  | age          |            |                 |                 |                   |                 |                         | Valid                   | for people under 75 years of age      |
+| Maximum    |                 | validity     | per trip   |                 |                 |                   |                 |                         | Up to                   | 120 days                              |
+
+# **ASSISTANCE LINES IN THE WORLD / LÍNEAS DE ASISTENCIA EN EL MUNDO**
+
+Condiciones Generales General Terms Conditions
+
+
+Argentina
+
++54 11 5236-0432
+
+Brasil
+
++55 11 4210-1698
+
+Colombia Toll Free
+
+01-800-5190446
+
+Uruguay
+
+000-413-598-5729
+
+Miami
+
+1 (305) 560-5362
+
+Miami Toll Free
+
+1 (800) 982-1395
+
+## España Toll Free
+
+900 876 062
+
+
+
+---
+
+# Voucher completo: PAX - Classy Plus.md
+
+# **PAX ID / VOUCHER: S000W3L**
+
+**PLAN:** CLASSY PLUS PAX
+
+**Name/ Nombre:** Belén
+
+**Last Name/ Apellido:** Rodríguez donoso
+
+**Modality / Modalidad:** Daily / Diaria
+
+**Country of residence/ País de Residencia:** Chile
+
+**Validity/ Vigencia:** 11/10/2024 - 27/10/2024
+
+**DOB/ Fecha de nacimiento:** 09/02/1990
+
+**Date of Issue/ Fecha de emisión:** 11/10/2024 11:47am
+
+**Destination/ Destino:** North America \*1
+
+**Travel ID/ Documento de viaje:** 17.515.532-5
+
+**Phone number/ Teléfono:** +56991998837
+
+**(\*1)** Valid for use in all countries except country of residence
+
+
+### **CLASSY PLUS PAX**
+
+| Asistencia Médica                                                                        |                                              |
+|------------------------------------------------------------------------------------------|----------------------------------------------|
+| Monto maximo POR EVENTO                                                                  | USD 100.000                                  |
+| Asistencia medica en caso de accidente y/o enfermedad no preexistente (incluye Covid)    |                                              |
+|                                                                                          | USD 100.000                                  |
+| Asistencia médica por enfermedad preexistente o crónica hasta                            | USD 10.000                                   |
+| Atención por especialistas                                                               | Incluye contacto con el pediatra de cabecera |
+| Medicamentos ambulatorios hasta                                                          | USD 1.500                                    |
+| Medicamentos en caso de hospitalización                                                  | Incluido en Asistencia médica                |
+| Odontología de urgencia hasta                                                            | USD 600                                      |
+| Protésis y ortesis hasta                                                                 | USD 3.000                                    |
+| Asistencia psicológica                                                                   | Incluido                                     |
+| Gastos médicos por lesiones en práctica de deportes Amateur hasta                        | USD 11.000                                   |
+| Gastos médicos por complicaciones de embarazo (Incluido hasta la semana 26) hasta        | USD 11.000                                   |
+| Gastos de hotel por convalecencia hasta                                                  | USD 800 (Máximo por día USD 150)             |
+| Telemedicina                                                                             | Incluido                                     |
+| Salud Emocional                                                                          | Incluido                                     |
+| Traslado sanitario y/o repatriación sanitaria                                            | Incluido                                     |
+| Repatriación o traslado funerario                                                        | Incluido                                     |
+| Traslado de un familiar                                                                  | Incluido                                     |
+| Estadia de un familiar hasta                                                             | USD 500 (Máximo por día USD 100)             |
+| Acompañamiento de menores de 15 años y/o mayores de 75 años                              | Incluido                                     |
+| Regreso anticipado por enfermedad o accidente grave del beneficiario                     | Incluido                                     |
+| Regreso anticipado por fallecimiento de familiar                                         | Incluido                                     |
+| Regreso anticipado por siniestro grave en el domicilio                                   | Incluido                                     |
+| Gastos por vuelo demorado o cancelado hasta                                              | USD 500                                      |
+| Repatriación por quiebra de la compañía aérea                                            | Incluido                                     |
+| Pérdida de vuelo por cualquier motivo hasta                                              | USD 100                                      |
+| Sustitución de ejecutivo                                                                 |                                              |
+|                                                                                          | Traslado y gastos de hotel hasta USD 80      |
+|                                                                                          | (Máximo 5 días)                              |
+| Transferencia de fondos y transferencia de fondos para fianza legal en caso de accidente | de                                           |
+| tránsito hasta                                                                           |                                              |
+|                                                                                          | USD 4.000                                    |
+| Asistencia legal por accidente de tránsito hasta                                         | USD 4.000                                    |
+| Asistencia en caso de robo o extravió de documentos                                      | Incluido                                     |
+| Localización de equipajes                                                                | Incluido                                     |
+| Compensación por daño de equipaje hasta                                                  | USD 70                                       |
+| Compensación por demora en la devolución del equipaje (Más de 6 horas) hasta             | USD 300                                      |
+| Compensación por pérdida de equipaje hasta                                               | USD 1.200                                    |
+| Otros beneficios                                                                         |                                              |
+| Cancelación multi causa (Incuye Cancelacion por Covid) hasta                             | USD 400                                      |
+| Monto máximo de cancelación multi causa por evento múltiple hasta                        | USD 25.000                                   |
+| Validez Territorial                                                                      | Mundial excepto país de residencia           |
+| Limitaciones por edad                                                                    | Válido para menores de 75 años               |
+| Vigencia máxima por viaje                                                                | Hasta 120 días                               |
+
+### **CLASSY PLUS PAX**
+
+| Medical Assistance                                                               |                                                   |
+|----------------------------------------------------------------------------------|---------------------------------------------------|
+| Maximum amount PER EVENT                                                         | USD 100.000                                       |
+| Medical assistance in case of an accident or a non-preexisting illness condition | (includes                                         |
+| Covid) up to                                                                     |                                                   |
+|                                                                                  | USD 100.000                                       |
+| Medical assistance due to pre-existing illness/condition up to                   | USD 10.000                                        |
+| Attention by selected specialists                                                | Includes contact with the family pediatrician     |
+| Prescripted medication up to                                                     | USD 1.500                                         |
+| Medicine or prescription drugs in case of hospitalization                        | Included in Medical Assistance                    |
+| Dental emergency treatment up to                                                 | USD 600                                           |
+| Prosthetics and ortheses up to                                                   | USD 3.000                                         |
+| Psychological assistance                                                         | Included                                          |
+| Medical expenses by amateur sports injuries up to                                | USD 11.000                                        |
+| Medical expenses due to pregnancy complications (up to 26 weeks pregnant)        | up to USD 11.000                                  |
+| Hotel expenses during convalescence up to                                        | USD 800 (Maximum per day USD 150)                 |
+| Telemedicine                                                                     | Included                                          |
+| Emotional Health                                                                 | Included                                          |
+| Sanitary Transfer and/or Sanitary repatriation                                   | Included                                          |
+| Funerary Transfer and/or Repatriation                                            | Included                                          |
+| Transportation of a family member                                                | Included                                          |
+| Hotel stay for a family member due to beneficiary medical emergency up           | to USD 500 (Maximum per day USD 100)              |
+| Minors or elderly people escort                                                  | Included                                          |
+| Anticipate return due to sickness or accident of the beneficiary                 | Included                                          |
+| Anticipate return due to a family member deceased event                          | Included                                          |
+| Anticipate return by serious damage/disaster at the place of residence           | Included                                          |
+| Compensation due to delayed or cancelled flight up to                            | USD 500                                           |
+| Repatriation in case of airline bankruptcy                                       | Included                                          |
+| Missed flight for any reason up to                                               | USD 100                                           |
+| Substitution of business executive                                               |                                                   |
+|                                                                                  | Transfer and hotel expenses up to USD 80 (Maximum |
+|                                                                                  | 5 days)                                           |
+| Funds transfer and transfer of bail fund in case of traffic accident up to       | USD 4.000                                         |
+| Legal assistance due to a car accident up to                                     | USD 4.000                                         |
+| Assistance in the event of lost or stolen documents                              | Included                                          |
+| Luggage location                                                                 | Included                                          |
+| Compensation for luggage damage up to                                            | USD 70                                            |
+| Expenses for essential articles due to lugagge delays (More than 6 hours)        | up to USD 300                                     |
+| Compensation for total and definitive loss of luggage up to                      | USD 1.200                                         |
+| Other benefits                                                                   |                                                   |
+| Multi cause Cancellation (Includes Cancellation due to COVID) up to              | USD 400                                           |
+| Multi cause Cancellation or interruption due to multiple events up to            | USD 25.000                                        |
+| Geographic Coverage                                                              | Worldwide except country of residence             |
+| Limitations by age                                                               | Valid for people under 75 years of age            |
+| Maximum validity per trip                                                        | Up to 120 days                                    |
+
+## **ASSISTANCE LINES IN THE WORLD / LÍNEAS DE ASISTENCIA EN EL MUNDO**
+
+Condiciones Generales General Terms Conditions
+
+
+Argentina
+
++54 11 5236-0432
+
+Brasil
+
++55 11 4210-1698
+
+Colombia Toll Free
+
+01-800-5190446
+
+Uruguay
+
+000-413-598-5729
+
+Miami
+
+1 (305) 560-5362
+
+Miami Toll Free
+
+1 (800) 982-1395
+
+## España Toll Free
+
+900 876 062
+
+
+
+---
+
+# Voucher completo: PAX - Classy.md
+
+# **PAX ID / VOUCHER: S000X8Z**
+
+**PLAN:** CLASSY PAX LS 4 MESES
+
+**Name/ Nombre:** Maria Margarita
+
+**Last Name/ Apellido:** Ruiz Villarroel
+
+**Modality / Modalidad:** Long Stay / Larga Estadia 120
+
+**Country of residence/ País de Residencia:** Chile
+
+**Validity/ Vigencia:** 10/11/2024 - 10/02/2025
+
+**DOB/ Fecha de nacimiento:** 26/04/1953
+
+**Date of Issue/ Fecha de emisión:** 24/10/2024 22:58pm
+
+**Destination/ Destino:** Asia and Oceania \*1
+
+**Travel ID/ Documento de viaje:** 7.323.721-1
+
+**Phone number/ Teléfono:** +56983622930
+
+**(\*1)** Valid for use in all countries except country of residence
+
+
+### **CLASSY PAX LS 4 MESES**
+
+| Asistencia |                 | Médica        |              |                 |             |                                  |                          |                                        |
+|------------|-----------------|---------------|--------------|-----------------|-------------|----------------------------------|--------------------------|----------------------------------------|
+| Monto      | maximo          | POR           | EVENTO       |                 |             |                                  | USD/EUR                  | 60.000                                 |
+| Asistencia |                 | medica en     | caso         | de              | accidente   | y/o enfermedad no preexistente   | (incluye Covid)          |                                        |
+|            |                 |               |              |                 |             |                                  | USD/EUR                  | 60.000                                 |
+| Asistencia |                 | médica        | por          | enfermedad      |             | preexistente o crónica hasta     | USD/EUR                  | 10.000                                 |
+| Atención   | por             | especialistas |              |                 |             |                                  | Incluye                  | contacto con el pediatra de cabecera   |
+| Días       | complementarios |               | por          | internación     |             | hasta                            | 8 días                   |                                        |
+|            | Medicamentos    |               | ambulatorios | hasta           |             |                                  | USD/EUR                  | 1.000                                  |
+|            | Medicamentos    | en            | caso de      | hospitalización |             |                                  | Incluido                 | en Asistencia médica                   |
+|            | Odontología de  | urgencia      |              | hasta           |             |                                  | USD/EUR                  | 500 (USD/EUR 250 por pieza)            |
+| Protésis   | y ortesis       |               | hasta        |                 |             |                                  | USD/EUR                  | 2.500                                  |
+| Asistencia |                 | psicológica   |              |                 |             |                                  | Incluido                 |                                        |
+| Gastos     | médicos         | por           | lesiones     | en              | práctica    | de deportes Amateur hasta        | USD/EUR                  | 10.000                                 |
+| Gastos     | médicos         | por           |              | complicaciones  | de          | embarazo (Incluido hasta la      | semana 26) hasta USD/EUR | 10.000                                 |
+| Gastos     | de hotel        | por           |              | convalecencia   | hasta       |                                  | USD/EUR                  | 700 (Máximo por día USD/EUR 150)       |
+|            | Telemedicina    |               |              |                 |             |                                  | Incluido                 |                                        |
+| Salud      | Emocional       |               |              |                 |             |                                  | Incluido                 |                                        |
+| Traslado   | sanitario       | y/o           |              | repatriación    | sanitaria   |                                  | Incluido                 |                                        |
+|            | Repatriación o  | traslado      |              | funerario       |             |                                  | Incluido                 |                                        |
+| Traslado   | de un           | familiar      |              |                 |             |                                  | Incluido                 |                                        |
+| Estadia    | de un           | familiar      | hasta        |                 |             |                                  | USD/EUR                  | 400 (Máximo por día USD/EUR 100)       |
+|            | Acompañamiento  | de            | menores      | de              | 15 años     | y/o mayores de 75 años           | Incluido                 |                                        |
+| Regreso    | anticipado      |               | por          | enfermedad      | o           | accidente grave del beneficiario | Incluido                 |                                        |
+| Regreso    | anticipado      |               | por          | fallecimiento   | de          | familiar                         | Incluido                 |                                        |
+| Regreso    | anticipado      |               | por          | siniestro       | grave en    | el domicilio                     | Incluido                 |                                        |
+| Gastos     | por             | vuelo         | demorado     | o               | cancelado   | hasta                            | USD/EUR                  | 400                                    |
+|            | Repatriación    | por           | quiebra de   | la              | compañía    | aérea                            | Incluido                 |                                        |
+| Pérdida    | de vuelo        | por           | cualquier    | motivo          |             | hasta                            | USD/EUR                  | 80                                     |
+|            | Sustitución de  | ejecutivo     |              |                 |             |                                  |                          |                                        |
+|            |                 |               |              |                 |             |                                  | Traslado                 | y gastos de hotel hasta USD/EUR 80     |
+|            |                 |               |              |                 |             |                                  | (Máximo                  | 5 días)                                |
+|            | Transferencia   | de            | fondos y     | transferencia   |             | de fondos para fianza legal      | en caso de accidente     |                                        |
+| de         | tránsito hasta  |               |              |                 |             |                                  |                          |                                        |
+|            |                 |               |              |                 |             |                                  | USD/EUR                  | 3.000                                  |
+| Asistencia | legal           | por           | accidente    | de              | tránsito    | hasta                            | USD/EUR                  | 3.000                                  |
+| Asistencia | en              | caso          | de robo      | o extravió      | de          | documentos                       | Incluido                 |                                        |
+|            | Localización    | de            | equipajes    |                 |             |                                  | Incluido                 |                                        |
+|            | Compensación    | por           | daño de      | equipaje        | hasta       |                                  | USD/EUR                  | 60                                     |
+|            | Compensación    | por           | demora       | en la           | devolución  | del equipaje (Más de 6           | horas) hasta USD/EUR     | 200                                    |
+|            | Compensación    | por           | pérdida      | de              | equipaje    | hasta                            | USD/EUR                  | 1.200                                  |
+| Otros      | beneficios      |               |              |                 |             |                                  |                          |                                        |
+|            | Cancelación     | multi         | causa        | (Incuye         | Cancelacion | por Covid) hasta                 | USD/EUR                  | 300                                    |
+| Monto      | máximo          | de            | cancelación  | multi           | causa       | por evento múltiple hasta        | USD/EUR                  | 25.000                                 |
+| Validez    | Territorial     |               |              |                 |             |                                  | Mundial                  | excepto país de residencia             |
+|            | Limitaciones    | por edad      |              |                 |             |                                  | Válido                   | para menores de 75 años                |
+| Vigencia   | máxima          | por           | viaje        |                 |             |                                  |                          |                                        |
+|            |                 |               |              |                 |             |                                  | Hasta                    | 365 días (mayores de 70 años hasta 180 |
+
+### **CLASSY PAX LS 4 MESES**
+
+| Medical    |                 | Assistance   |            |                 |                 |                   |                 |                         |                         |                                         |
+|------------|-----------------|--------------|------------|-----------------|-----------------|-------------------|-----------------|-------------------------|-------------------------|-----------------------------------------|
+| Maximum    |                 | amount       | PER        | EVENT           |                 |                   |                 |                         | USD/EUR                 | 60.000                                  |
+| Medical    | assistance      |              | in case    | of an           | accident        | or a              |                 | non-preexisting illness | condition               |                                         |
+| (includes  | Covid)          | up           | to         |                 |                 |                   |                 |                         |                         |                                         |
+|            |                 |              |            |                 |                 |                   |                 |                         | USD/EUR                 | 60.000                                  |
+| Medical    | assistance      |              | due to     | pre-existing    |                 | illness/condition |                 | up to                   | USD/EUR                 | 10.000                                  |
+| Attention  | by              | selected     |            | specialists     |                 |                   |                 |                         | Includes                | contact with the family pediatrician    |
+|            | Complementary   | days         | for        | hospitalization | up              | to                |                 |                         | 8 days                  |                                         |
+|            | Prescripted     | medication   | up         | to              |                 |                   |                 |                         | USD/EUR                 | 1.000                                   |
+| Medicine   | or              | prescription |            | drugs in        | case of         |                   | hospitalization |                         | Included                | in Medical Assistance                   |
+| Dental     | emergency       |              | treatment  | up to           |                 |                   |                 |                         | USD/EUR                 | 500 (USD/EUR 250 per piece)             |
+|            | Prosthetics and |              | ortheses   | up to           |                 |                   |                 |                         | USD/EUR                 | 2.500                                   |
+|            | Psychological   |              | assistance |                 |                 |                   |                 |                         | Included                |                                         |
+| Medical    | expenses        |              | by         | amateur sports  | injuries        | up                | to              |                         | USD/EUR                 | 10.000                                  |
+| Medical    | expenses        |              | due to     | pregnancy       |                 | complications     |                 | (up to 26 weeks         | pregnant) up to USD/EUR | 10.000                                  |
+| Hotel      | expenses        | during       |            | convalescence   | up to           |                   |                 |                         | USD/EUR                 | 700 (Maximum per day USD/EUR 150)       |
+|            | Telemedicine    |              |            |                 |                 |                   |                 |                         | Included                |                                         |
+| Emotional  | Health          |              |            |                 |                 |                   |                 |                         | Included                |                                         |
+| Sanitary   | Transfer        |              | and/or     | Sanitary        | repatriation    |                   |                 |                         | Included                |                                         |
+| Funerary   | Transfer        |              | and/or     | Repatriation    |                 |                   |                 |                         | Included                |                                         |
+|            | Transportation  | of a         | family     | member          |                 |                   |                 |                         | Included                |                                         |
+| Hotel      | stay for        | a family     |            | member due      | to              | beneficiary       |                 | medical emergency up    | to USD/EUR              | 400 (Maximum per day USD/EUR 100)       |
+| Minors     | or elderly      |              | people     | escort          |                 |                   |                 |                         | Included                |                                         |
+| Anticipate | return          | due          | to         | sickness        | or accident     | of                | the             | beneficiary             | Included                |                                         |
+| Anticipate | return          | due          | to a       | family          | member          | deceased          |                 | event                   | Included                |                                         |
+| Anticipate | return          | by           | serious    |                 | damage/disaster | at                | the             | place of residence      | Included                |                                         |
+|            | Compensation    | due          | to         | delayed or      | cancelled       | flight            | up              | to                      | USD/EUR                 | 400                                     |
+|            | Repatriation in | case         | of         | airline         | bankruptcy      |                   |                 |                         | Included                |                                         |
+| Missed     | flight          | for any      | reason     | up to           |                 |                   |                 |                         | USD/EUR                 | 80                                      |
+|            | Substitution of |              | business   | executive       |                 |                   |                 |                         |                         |                                         |
+|            |                 |              |            |                 |                 |                   |                 |                         | Transfer                | and hotel expenses up to USD/EUR 80     |
+|            |                 |              |            |                 |                 |                   |                 |                         |                         | (Maximum 5 days)                        |
+| Funds      | transfer        | and          | transfer   | of bail         | fund in         | case              | of              | traffic accident up to  | USD/EUR                 | 3.000                                   |
+| Legal      | assistance      | due          | to a       | car accident    | up              | to                |                 |                         | USD/EUR                 | 3.000                                   |
+|            | Assistance in   | the          | event of   | lost or         | stolen          | documents         |                 |                         | Included                |                                         |
+| Luggage    | location        |              |            |                 |                 |                   |                 |                         | Included                |                                         |
+|            | Compensation    | for          | luggage    | damage          | up to           |                   |                 |                         | USD/EUR                 | 60                                      |
+| Expenses   | for             | essential    |            | articles due    | to lugagge      |                   | delays          | (More than 6 hours)     | up to USD/EUR           | 200                                     |
+|            | Compensation    | for          | total      | and definitive  | loss            | of                | luggage         | up to                   | USD/EUR                 | 1.200                                   |
+| Other      | benefits        |              |            |                 |                 |                   |                 |                         |                         |                                         |
+| Multi      | cause           | Cancellation |            | (Includes       | Cancellation    |                   | due             | to COVID) up to         | USD/EUR                 | 300                                     |
+| Multi      | cause           | Cancellation |            | or interruption | due             | to                | multiple        | events up to            | USD/EUR                 | 25.000                                  |
+|            | Geographic      | Coverage     |            |                 |                 |                   |                 |                         |                         | Worldwide except country of residence   |
+|            | Limitations by  | age          |            |                 |                 |                   |                 |                         | Valid                   | for people under 75 years of age        |
+| Maximum    |                 | validity     | per trip   |                 |                 |                   |                 |                         | Up to                   | 365 days (over 70 years up to 180 days) |
+
+# **ASSISTANCE LINES IN THE WORLD / LÍNEAS DE ASISTENCIA EN EL MUNDO**
+
+Condiciones Generales General Terms Conditions
+
+
+Argentina
+
++54 11 5236-0432
+
+Brasil
+
++55 11 4210-1698
+
+Colombia Toll Free
+
+01-800-5190446
+
+Uruguay
+
+000-413-598-5729
+
+Miami
+
+1 (305) 560-5362
+
+Miami Toll Free
+
+1 (800) 982-1395
+
+## España Toll Free
+
+900 876 062
+
+
+
+---
+
+# Voucher completo: PAX - Light Senior.md
+
+# **PAX ID / VOUCHER: S000TMD**
+
+**PLAN:** LIGHT PAX SENIOR
+
+**Name/ Nombre:** Margarita Isabel
+
+**Last Name/ Apellido:** Fritz soto
+
+**Modality / Modalidad:** Daily / Diaria
+
+**Country of residence/ País de Residencia:** Chile
+
+**Validity/ Vigencia:** 18/09/2024 - 28/09/2024
+
+**DOB/ Fecha de nacimiento:** 30/07/1943
+
+**Date of Issue/ Fecha de emisión:** 17/9/2024 13:01pm
+
+**Destination/ Destino:** North America \*1
+
+**Travel ID/ Documento de viaje:** 5.379.352-5
+
+**Phone number/ Teléfono:** +56992221318
+
+**(\*1)** Valid for use in all countries except country of residence
+
+
+### **LIGHT PAX SENIOR**
+
+| Asistencia |                 | Médica        |                |                  |              |            |                  |                 |                                          |
+|------------|-----------------|---------------|----------------|------------------|--------------|------------|------------------|-----------------|------------------------------------------|
+| Monto      | maximo          | POR           | EVENTO         |                  |              |            |                  |                 | USD/EUR 10.000                           |
+| Asistencia |                 | medica en     | caso de        | accidente        | y/o          | enfermedad | no preexistente  | (incluye Covid) | hasta USD/EUR 10.000 / EUR 10.000        |
+| Asistencia |                 | médica        | por enfermedad |                  | preexistente | o          | crónica hasta    |                 | USD/EUR 400                              |
+| Atención   | por             | especialistas |                |                  |              |            |                  |                 | Incluido                                 |
+| Días       | complementarios |               | por            | internación      | hasta        |            |                  |                 | 8 días                                   |
+|            | Medicamentos    |               | ambulatorios   | hasta            |              |            |                  |                 | USD/EUR 400                              |
+|            | Medicamentos    | en            | caso de        | hospitalización  |              |            |                  |                 | Incluido en Asistencia médica            |
+|            | Odontología de  | urgencia      | hasta          |                  |              |            |                  |                 | USD/EUR 300 (USD/EUR 75 por pieza)       |
+| Protésis   | y ortesis       |               | hasta          |                  |              |            |                  |                 | USD/EUR 500                              |
+| Asistencia |                 | psicológica   |                |                  |              |            |                  |                 | Incluido                                 |
+| Gastos     | médicos         | por           | lesiones       | en práctica      | de           | deportes   | Amateur hasta    |                 | USD/EUR 2.500                            |
+| Gastos     | de hotel        | por           | convalecencia  | hasta            |              |            |                  |                 | USD/EUR 200 (Máximo por día USD/EUR 50)  |
+|            | Telemedicina    |               |                |                  |              |            |                  |                 | Incluido                                 |
+| Salud      | Emocional       |               |                |                  |              |            |                  |                 | Incluido                                 |
+| Traslado   | sanitario       | y/o           | repatriación   | sanitaria        |              |            |                  |                 | Incluido                                 |
+|            | Repatriación o  | traslado      | funerario      |                  |              |            |                  |                 | Incluido                                 |
+| Traslado   | de un           | familiar      |                |                  |              |            |                  |                 | Incluido                                 |
+| Estadia    | de un           | familiar      | hasta          |                  |              |            |                  |                 | USD/EUR 400 (Máximo por día USD/EUR 100) |
+|            | Acompañamiento  | de            | menores        | de 15 años       | y/o          | mayores    | de 75 años       |                 | Incluido                                 |
+| Regreso    | anticipado      |               | por            | enfermedad o     | accidente    | grave      | del beneficiario |                 | Incluido                                 |
+| Regreso    | anticipado      |               | por            | fallecimiento de | familiar     |            |                  |                 | Incluido                                 |
+| Regreso    | anticipado      |               | por siniestro  | grave            | en el        | domicilio  |                  |                 | Incluido                                 |
+|            | Repatriación    | por           | quiebra de la  | compañía         | aérea        |            |                  |                 | Incluido                                 |
+| Asistencia | en              | caso          | de robo o      | extravió de      |              | documentos |                  |                 | Incluido                                 |
+|            | Localización    | de            | equipajes      |                  |              |            |                  |                 | Incluido                                 |
+|            | Compensación    | por           | demora en      | la devolución    | del          | equipaje   | (Más de 6        | horas) hasta    | USD/EUR 80                               |
+|            | Compensación    | por           | pérdida de     | equipaje         | hasta        |            |                  |                 | USD/EUR 300                              |
+| Validez    | Territorial     |               |                |                  |              |            |                  |                 | Mundial excepto país de residencia       |
+|            | Limitaciones    | por edad      |                |                  |              |            |                  |                 | Válido para mayores de 75 años           |
+| Vigencia   | máxima          | por           | viaje          |                  |              |            |                  |                 | Hasta 120 días                           |
+
+### **LIGHT PAX SENIOR**
+
+| Medical     | Assistance      |              |                             |                                             |                                       |
+|-------------|-----------------|--------------|-----------------------------|---------------------------------------------|---------------------------------------|
+| Maximum     | amount          | PER          | EVENT                       |                                             | USD/EUR 10.000                        |
+| Medical     | assistance      | in           | case of an accident or a    | non-preexisting illness condition (includes | Covid)                                |
+| up to       |                 |              |                             |                                             |                                       |
+|             |                 |              |                             |                                             | USD/EUR 10.000                        |
+| Medical     | assistance      |              | due to pre-existing         | illness/condition up to                     | USD/EUR 400                           |
+| Attention   | by              | selected     | specialists                 |                                             | Included                              |
+|             | Complementary   | days         | for hospitalization up to   |                                             | 8 days                                |
+|             | Prescripted     | medication   | up to                       |                                             | USD/EUR 400                           |
+| Medicine    | or              | prescription | drugs in case of            | hospitalization                             | Included in Medical Assistance        |
+| Dental      | emergency       |              | treatment up to             |                                             | USD/EUR 300 (USD/EUR 75 per piece)    |
+|             | Prosthetics and | ortheses     | up to                       |                                             | USD/EUR 500                           |
+|             | Psychological   | assistance   |                             |                                             | Included                              |
+| Medical     | expenses        | by           | amateur sports injuries up  | to                                          | USD/EUR 2.500                         |
+| Hotel       | expenses        | during       | convalescence up to         |                                             |                                       |
+|             |                 |              |                             |                                             | USD/EUR 200 (Maximum per day USD/EUR  |
+|             | Telemedicine    |              |                             |                                             | Included                              |
+| Emotional   | Health          |              |                             |                                             | Included                              |
+| Sanitary    | Transfer        | and/or       | Sanitary repatriation       |                                             | Included                              |
+| Funerary    | Transfer        |              | and/or Repatriation         |                                             | Included                              |
+|             | Transportation  | of a         | family member               |                                             | Included                              |
+| Hotel       | stay for a      | family       | member due to beneficiary   | medical emergency up to                     |                                       |
+|             |                 |              |                             |                                             | USD/EUR 400 (Maximum per day USD/EUR  |
+| Minors      | or elderly      | people       | escort                      |                                             | Included                              |
+| Anticipate  | return          | due          | to sickness or accident of  | the beneficiary                             | Included                              |
+| Anticipate  | return          | due          | to a family member deceased | event                                       | Included                              |
+| Anticipate  | return          | by           | serious damage/disaster     | at the place of residence                   | Included                              |
+|             | Repatriation in | case         | of airline bankruptcy       |                                             | Included                              |
+| Assistance  | in              | the event    | of lost or stolen documents |                                             | Included                              |
+| Luggage     | location        |              |                             |                                             | Included                              |
+| Expenses    | for             | essential    | articles due to lugagge     | delays (More than 6 hours) up to            | USD/EUR 80                            |
+|             | Compensation    | for total    | and definitive loss of      | luggage up to                               | USD/EUR 300                           |
+|             | Geographic      | Coverage     |                             |                                             | Worldwide except country of residence |
+| Limitations | by              | age          |                             |                                             | Valid for people over 75 years old    |
+| Maximum     | validity        | per          | trip                        |                                             | Up to 120 days                        |
+
+## **ASSISTANCE LINES IN THE WORLD / LÍNEAS DE ASISTENCIA EN EL MUNDO**
+
+Condiciones Generales General Terms Conditions
+
+
+Argentina
+
++54 11 5236-0432
+
+Brasil
+
++55 11 4210-1698
+
+Colombia Toll Free
+
+01-800-5190446
+
+Uruguay
+
+000-413-598-5729
+
+Miami
+
+1 (305) 560-5362
+
+Miami Toll Free
+
+1 (800) 982-1395
+
+## España Toll Free
+
+900 876 062
+
+
+
+---
+
+# Voucher completo: PAX - Light.md
+
+# **PAX ID / VOUCHER: S000T5Q**
+
+## **PLAN:** LIGHT PAX
+
+**Name/ Nombre:** Verónica Cecilia
+
+**Last Name/ Apellido:** Flores Tapia
+
+**Modality / Modalidad:** Daily / Diaria
+
+**Country of residence/ País de Residencia:** Chile
+
+**Validity/ Vigencia:** 14/09/2024 - 18/09/2024
+
+**DOB/ Fecha de nacimiento:** 06/01/1961
+
+**Date of Issue/ Fecha de emisión:** 11/9/2024 11:49am
+
+**Destination/ Destino:** South America \*1
+
+**Travel ID/ Documento de viaje:** 7.927.894-7
+
+**Phone number/ Teléfono:** +56989899108
+
+**(\*1)** Valid for use in all countries except country of residence
+
+
+### **LIGHT PAX**
+
+| Asistencia Médica                                                       |                                                     |
+|-------------------------------------------------------------------------|-----------------------------------------------------|
+| Monto maximo POR EVENTO                                                 | USD/EUR 10.000                                      |
+| Asistencia medica en caso de accidente y/o enfermedad no preexistente   | (incluye                                            |
+| Covid) hasta                                                            |                                                     |
+|                                                                         | USD/EUR 10.000                                      |
+| Asistencia médica por enfermedad preexistente o crónica hasta           | USD/EUR 400                                         |
+| Atención por especialistas                                              | Incluye contacto con el pediatra de cabecera        |
+| Días complementarios por internación hasta                              | 8 días                                              |
+| Medicamentos ambulatorios hasta                                         | USD/EUR 400                                         |
+| Medicamentos en caso de hospitalización                                 | Incluido en Asistencia médica                       |
+| Odontología de urgencia hasta                                           | USD/EUR 300 (USD/EUR 100 por pieza)                 |
+| Protésis y ortesis hasta                                                | USD/EUR 500                                         |
+| Asistencia psicológica                                                  | Incluido                                            |
+| Gastos médicos por lesiones en práctica de deportes Amateur hasta       | USD/EUR 2.500                                       |
+| Gastos médicos por complicaciones de embarazo (Incluido hasta la semana | 26)                                                 |
+|                                                                         | USD/EUR 2.500                                       |
+| Gastos de hotel por convalecencia hasta                                 | USD/EUR 300 (Máximo por día USD/EUR 75)             |
+| Telemedicina                                                            | Incluido                                            |
+| Salud Emocional                                                         | Incluido                                            |
+| Traslado sanitario y/o repatriación sanitaria                           | Incluido                                            |
+| Repatriación o traslado funerario                                       | Incluido                                            |
+| Traslado de un familiar                                                 | Incluido                                            |
+| Estadia de un familiar hasta                                            | USD/EUR 200 (Máximo por día USD/EUR 50)             |
+| Acompañamiento de menores de 15 años y/o mayores de 75 años             | Incluido                                            |
+| Regreso anticipado por enfermedad o accidente grave del beneficiario    | Incluido                                            |
+| Regreso anticipado por fallecimiento de familiar                        | Incluido                                            |
+| Regreso anticipado por siniestro grave en el domicilio                  | Incluido                                            |
+| Repatriación por quiebra de la compañía aérea                           | Incluido                                            |
+| Sustitución de ejecutivo                                                |                                                     |
+|                                                                         | Traslado y gastos de hotel hasta USD/EUR 80 (Máximo |
+|                                                                         | 5 días)                                             |
+| Asistencia en caso de robo o extravió de documentos                     | Incluido                                            |
+| Localización de equipajes                                               | Incluido                                            |
+| Compensación por demora en la devolución del equipaje (Más de 6 horas)  | hasta USD/EUR 80                                    |
+| Compensación por pérdida de equipaje hasta                              | USD/EUR 300                                         |
+| Otros beneficios                                                        |                                                     |
+| Cancelación multi causa (Incuye Cancelacion por Covid) hasta            | USD/EUR 100                                         |
+| Monto máximo de cancelación multi causa por evento múltiple hasta       | USD/EUR 25.000                                      |
+| Validez Territorial                                                     | Mundial excepto país de residencia                  |
+| Limitaciones por edad                                                   | Válido para menores de 75 años                      |
+| Vigencia máxima por viaje                                               | Hasta 120 días                                      |
+
+### **LIGHT PAX**
+
+| Medical        | Assistance         |             |                     |                                      |                                                |
+|----------------|--------------------|-------------|---------------------|--------------------------------------|------------------------------------------------|
+| Maximum        | amount             | PER         | EVENT               |                                      | USD/EUR 10.000                                 |
+| Medical        | assistance         | in          | case of             | an accident or a non-preexisting     | illness condition                              |
+| (includes      | Covid)             | up to       |                     |                                      |                                                |
+|                |                    |             |                     |                                      | USD/EUR 10.000                                 |
+| Medical        | assistance         | due         | to pre-existing     | illness/condition up to              | USD/EUR 400                                    |
+| Attention      | by selected        |             | specialists         |                                      | Includes contact with the family pediatrician  |
+| Complementary  |                    | days        | for hospitalization | up to                                | 8 days                                         |
+| Prescripted    | medication         |             | up to               |                                      | USD/EUR 400                                    |
+| Medicine       | or prescription    |             | drugs               | in case of hospitalization           | Included in Medical Assistance                 |
+| Dental         | emergency          | treatment   |                     | up to                                | USD/EUR 300 (USD/EUR 100 per piece)            |
+| Prosthetics    | and                | ortheses    | up                  | to                                   | USD/EUR 500                                    |
+| Psychological  |                    | assistance  |                     |                                      | Included                                       |
+| Medical        | expenses           | by          | amateur             | sports injuries up to                | USD/EUR 2.500                                  |
+| Medical        | expenses           | due         | to pregnancy        | complications (up to 26 weeks        | pregnant) up to USD/EUR 2.500                  |
+| Hotel          | expenses           | during      | convalescence       | up to                                | USD/EUR 300 (Maximum per day USD/EUR 75)       |
+| Telemedicine   |                    |             |                     |                                      | Included                                       |
+| Emotional      | Health             |             |                     |                                      | Included                                       |
+| Sanitary       | Transfer           | and/or      | Sanitary            | repatriation                         | Included                                       |
+| Funerary       | Transfer           | and/or      | Repatriation        |                                      | Included                                       |
+| Transportation |                    | of a family | member              |                                      | Included                                       |
+| Hotel          | stay for a         | family      | member              | due to beneficiary medical emergency | up to USD/EUR 200 (Maximum per day USD/EUR 50) |
+| Minors         | or elderly         | people      | escort              |                                      | Included                                       |
+| Anticipate     | return             | due         | to sickness         | or accident of the beneficiary       | Included                                       |
+| Anticipate     | return             | due         | to a family         | member deceased event                | Included                                       |
+| Anticipate     | return             | by serious  | damage/disaster     | at the place of residence            | Included                                       |
+| Repatriation   | in                 | case of     | airline             | bankruptcy                           | Included                                       |
+| Substitution   | of                 | business    | executive           |                                      |                                                |
+|                |                    |             |                     |                                      | Transfer and hotel expenses up to USD/EUR 80   |
+|                |                    |             |                     |                                      | (Maximum 5 days)                               |
+| Assistance     | in the             | event       | of lost             | or stolen documents                  | Included                                       |
+| Luggage        | location           |             |                     |                                      | Included                                       |
+| Expenses       | for essential      |             | articles            | due to lugagge delays (More than     | 6 hours) up to USD/EUR 80                      |
+| Compensation   |                    | for total   | and definitive      | loss of luggage up to                | USD/EUR 300                                    |
+| Other          | benefits           |             |                     |                                      |                                                |
+| Multi          | cause Cancellation |             | (Includes           | Cancellation due to COVID)           | up to USD/EUR 100                              |
+| Multi          | cause Cancellation |             | or interruption     | due to multiple events               | up to USD/EUR 25.000                           |
+| Geographic     | Coverage           |             |                     |                                      | Worldwide except country of residence          |
+| Limitations    | by                 | age         |                     |                                      | Valid for people under 75 years of age         |
+| Maximum        | validity           | per         | trip                |                                      | Up to 120 days                                 |
+
+# **ASSISTANCE LINES IN THE WORLD / LÍNEAS DE ASISTENCIA EN EL MUNDO**
+
+Condiciones Generales General Terms Conditions
+
+
+Argentina
+
++54 11 5236-0432
+
+Brasil
+
++55 11 4210-1698
+
+Colombia Toll Free
+
+01-800-5190446
+
+Uruguay
+
+000-413-598-5729
+
+Miami
+
+1 (305) 560-5362
+
+Miami Toll Free
+
+1 (800) 982-1395
+
+## España Toll Free
+
+900 876 062
+
+

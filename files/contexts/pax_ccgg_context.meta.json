@@ -1,0 +1,15 @@
+{
+  "company": "PAX",
+  "source_hash": "be59af20578db99fa0d72b238fcec6bb658f80c67eba61a981c9ef194fbad5ec",
+  "prompt_hash": "08065b051697be65b37b709569261e2f46210d74b7b2943fd48aa615b83067ca",
+  "config_hash": "2c37f3226c990f265db4033fcb3c2c32f5f8d8f8e207a3e1de7981c6641976e5",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "high",
+  "rules_version": "1.0",
+  "source_files": [
+    "files/markdown/PAX/CCGG/GGCC Pax Assistance.md"
+  ],
+  "source_characters": 115518,
+  "context_characters": 38607,
+  "updated_at": "2026-08-16T03:53:07.480598+00:00"
+}

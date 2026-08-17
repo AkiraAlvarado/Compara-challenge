@@ -1,0 +1,2512 @@
+{
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": ""
+        },
+        "brand": {
+          "type": "string",
+          "default": ""
+        },
+        "insurance_underwriter": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "required": [
+        "name",
+        "brand",
+        "insurance_underwriter"
+      ],
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "product_name": {
+          "type": "string",
+          "default": ""
+        },
+        "product_variant": {
+          "type": "string",
+          "default": ""
+        },
+        "policy_type": {
+          "type": "string",
+          "default": ""
+        },
+        "global_limit": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "global_currency": {
+          "type": "string",
+          "default": ""
+        },
+        "alternate_global_limit": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "alternate_global_currency": {
+          "type": "string",
+          "default": ""
+        },
+        "alternate_limit_region": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "required": [
+        "product_name",
+        "product_variant",
+        "policy_type",
+        "global_limit",
+        "global_currency",
+        "alternate_global_limit",
+        "alternate_global_currency",
+        "alternate_limit_region"
+      ],
+      "additionalProperties": false
+    },
+    "eligibility": {
+      "type": "object",
+      "properties": {
+        "minimum_age": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "maximum_age": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "age_limit_applies": {
+          "type": "boolean",
+          "default": false
+        },
+        "eligible_traveler_type": {
+          "type": "string",
+          "default": ""
+        },
+        "eligibility_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "minimum_age",
+        "maximum_age",
+        "age_limit_applies",
+        "eligible_traveler_type",
+        "eligibility_notes"
+      ],
+      "additionalProperties": false
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "annual_multi_trip": {
+          "type": "boolean",
+          "default": false
+        },
+        "long_stay": {
+          "type": "boolean",
+          "default": false
+        },
+        "maximum_consecutive_trip_days": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "maximum_total_travel_days": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "coverage_starts_with_trip": {
+          "type": "boolean",
+          "default": false
+        },
+        "coverage_ends_on_return_home": {
+          "type": "boolean",
+          "default": false
+        },
+        "medical_waiting_period_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "validity_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        },
+        "hospitalization_extension_days": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        }
+      },
+      "required": [
+        "annual_multi_trip",
+        "long_stay",
+        "maximum_consecutive_trip_days",
+        "maximum_total_travel_days",
+        "coverage_starts_with_trip",
+        "coverage_ends_on_return_home",
+        "medical_waiting_period_hours",
+        "validity_notes",
+        "hospitalization_extension_days"
+      ],
+      "additionalProperties": false
+    },
+    "territory": {
+      "type": "object",
+      "properties": {
+        "coverage_area": {
+          "type": "string",
+          "default": ""
+        },
+        "residence_country_covered": {
+          "type": "boolean",
+          "default": false
+        },
+        "issuance_country_covered": {
+          "type": "boolean",
+          "default": false
+        },
+        "minimum_distance_from_residence_km": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "reimbursement_only_without_network": {
+          "type": "boolean",
+          "default": false
+        },
+        "excluded_territories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        },
+        "territory_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "coverage_area",
+        "residence_country_covered",
+        "issuance_country_covered",
+        "minimum_distance_from_residence_km",
+        "reimbursement_only_without_network",
+        "excluded_territories",
+        "territory_notes"
+      ],
+      "additionalProperties": false
+    },
+    "assistance_contact": {
+      "type": "object",
+      "properties": {
+        "mobile_app_available": {
+          "type": "boolean",
+          "default": false
+        },
+        "telemedicine_available": {
+          "type": "boolean",
+          "default": false
+        },
+        "whatsapp": {
+          "type": "string",
+          "default": ""
+        },
+        "phone_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        },
+        "support_website": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "required": [
+        "mobile_app_available",
+        "telemedicine_available",
+        "whatsapp",
+        "phone_numbers",
+        "support_website"
+      ],
+      "additionalProperties": false
+    },
+    "policy_conditions": {
+      "type": "object",
+      "properties": {
+        "prior_authorization_required": {
+          "type": "boolean",
+          "default": false
+        },
+        "emergency_notification_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "non_accumulation_of_limits": {
+          "type": "boolean",
+          "default": false
+        },
+        "family_limits_shared": {
+          "type": "boolean",
+          "default": false
+        },
+        "key_exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "default": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "prior_authorization_required",
+        "emergency_notification_hours",
+        "non_accumulation_of_limits",
+        "family_limits_shared",
+        "key_exclusions"
+      ],
+      "additionalProperties": false
+    },
+    "coverages": {
+      "type": "object",
+      "properties": {
+        "accident_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "illness_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "preexisting_conditions": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "outpatient_medication": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "alternate_limit",
+            "alternate_currency",
+            "alternate_region",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "emergency_dental": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "per_tooth_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "per_tooth_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "per_tooth_limit",
+            "per_tooth_currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "prosthetics_orthotics": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "sports_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "pregnancy_complications": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "maximum_pregnancy_week": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "maximum_pregnancy_week",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "medical_transport": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "medical_repatriation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "companion_support": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "travel_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "travel_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "accommodation_daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "accommodation_total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "accommodation_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "travel_limit",
+            "travel_currency",
+            "accommodation_daily_limit",
+            "accommodation_total_limit",
+            "accommodation_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "return_travel_change": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "forced_rest_accommodation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "daily_limit",
+            "total_limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "flight_delay": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "trigger_hours": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "trigger_hours",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "funeral_repatriation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "baggage_delay": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "payment_per_interval": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "trigger_hours": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "payment_interval_hours": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "payment_per_interval",
+            "total_limit",
+            "currency",
+            "trigger_hours",
+            "payment_interval_hours",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "baggage_loss": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "per_kg_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "per_kg_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "supplementary_to_carrier": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "per_kg_limit",
+            "per_kg_currency",
+            "supplementary_to_carrier",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "legal_assistance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "bail_advance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "document_assistance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "accidental_death": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "permanent_disability": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "trip_cancellation_interruption": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "covid_trip_disruption": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "cancellation_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "return_change_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "companion_travel_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "companion_accommodation_total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "cancellation_limit",
+            "return_change_limit",
+            "companion_travel_limit",
+            "companion_accommodation_total_limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "covid_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "deductible": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "deductible_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "deductible",
+            "deductible_currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "baggage_damage": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "emergency_fund_transfer": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "laptop_rental": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "commercial_document_translation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "word_limit": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "word_limit",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "emergency_return_home": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "executive_replacement": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "minor_accompaniment": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "cruise_medical": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "protected_bag": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "minimum_age": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "minimum_age",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "electronics_theft": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "minimum_age": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "minimum_age",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "psychological_assistance": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "covid_quarantine_accommodation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_daily_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_total_limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "alternate_currency": {
+              "type": "string",
+              "default": ""
+            },
+            "alternate_region": {
+              "type": "string",
+              "default": ""
+            },
+            "maximum_days": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "daily_limit",
+            "total_limit",
+            "currency",
+            "alternate_daily_limit",
+            "alternate_total_limit",
+            "alternate_currency",
+            "alternate_region",
+            "maximum_days",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "medical_second_opinion": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "administrative_repatriation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "cruise_continuation": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "missed_connection": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0
+            },
+            "currency": {
+              "type": "string",
+              "default": ""
+            },
+            "scope": {
+              "type": "string",
+              "default": ""
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": ""
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "default": [
+                ""
+              ]
+            }
+          },
+          "required": [
+            "included",
+            "limit",
+            "currency",
+            "scope",
+            "notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "accident_medical",
+        "illness_medical",
+        "preexisting_conditions",
+        "outpatient_medication",
+        "emergency_dental",
+        "prosthetics_orthotics",
+        "sports_medical",
+        "pregnancy_complications",
+        "medical_transport",
+        "medical_repatriation",
+        "companion_support",
+        "return_travel_change",
+        "forced_rest_accommodation",
+        "flight_delay",
+        "funeral_repatriation",
+        "baggage_delay",
+        "baggage_loss",
+        "legal_assistance",
+        "bail_advance",
+        "document_assistance",
+        "accidental_death",
+        "permanent_disability",
+        "trip_cancellation_interruption",
+        "covid_trip_disruption",
+        "covid_medical",
+        "baggage_damage",
+        "emergency_fund_transfer",
+        "laptop_rental",
+        "commercial_document_translation",
+        "emergency_return_home",
+        "executive_replacement",
+        "minor_accompaniment",
+        "cruise_medical",
+        "protected_bag",
+        "electronics_theft",
+        "psychological_assistance",
+        "covid_quarantine_accommodation",
+        "medical_second_opinion",
+        "administrative_repatriation",
+        "cruise_continuation",
+        "missed_connection"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "company",
+    "product",
+    "eligibility",
+    "validity",
+    "territory",
+    "assistance_contact",
+    "policy_conditions",
+    "coverages"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "company": "Interwelt",
+  "batch": 1,
+  "model_changes": {
+    "company": "Interwelt",
+    "summary": "No se agregaron campos: las coberturas y condiciones relevantes del lote se representan mediante campos existentes.",
+    "added_fields": [],
+    "ignored_information": [
+      "Servicios informativos y de orientación posteriores a la vigencia, incluido concierge y orientación veterinaria telefónica, por no constituir coberturas indemnizables comparables.",
+      "Detalles operativos, documentales, legales, de reembolso y requisitos de activación no representables como diferencias estructuradas reutilizables.",
+      "Coberturas mencionadas solo en condiciones generales sin confirmación de contratación en los vouchers del lote."
+    ]
+  },
+  "accepted_added_fields": [
+    ""
+  ],
+  "rejected_breaking_changes": [
+    ""
+  ],
+  "schema_field_count": 334,
+  "created_at": "2026-08-16T03:57:02.630158+00:00"
+}

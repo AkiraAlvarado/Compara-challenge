@@ -1,0 +1,34 @@
+{
+  "company": "NOMA",
+  "batch": 1,
+  "model_changes": {
+    "company": "NOMA",
+    "summary": "Se agregaron coberturas diferenciadas observadas en vouchers y condiciones generales de NOMA que no podían representarse sin perder su naturaleza o sus límites específicos. El resto de beneficios se reutiliza en campos vigentes.",
+    "added_fields": [
+      "coverages.covid_quarantine_accommodation",
+      "coverages.medical_second_opinion",
+      "coverages.administrative_repatriation",
+      "coverages.cruise_continuation",
+      "coverages.missed_connection"
+    ],
+    "ignored_information": [
+      "AirHelp, concierge, línea de consultas, orientación turística, mensajes urgentes y servicio de traductor se consideran servicios administrativos u orientativos y pueden consignarse en notes o scope existentes.",
+      "Los acompañamientos de menores, mayores y familiares hospitalizados se representan mediante minor_accompaniment y companion_support.",
+      "El retorno anticipado, regreso de acompañantes y regreso por fallecimiento familiar se representan mediante emergency_return_home y return_travel_change.",
+      "Los detalles legales, requisitos documentales, carencias, exclusiones y reglas de reintegro no se modelaron como campos independientes por ser condiciones administrativas o notas breves.",
+      "Los valores ambiguos de filas truncadas del voucher no se convirtieron en campos nuevos fuera de la cobertura de alojamiento por cuarentena COVID-19."
+    ]
+  },
+  "accepted_added_fields": [
+    "coverages.covid_quarantine_accommodation",
+    "coverages.medical_second_opinion",
+    "coverages.administrative_repatriation",
+    "coverages.cruise_continuation",
+    "coverages.missed_connection"
+  ],
+  "rejected_breaking_changes": [
+    ""
+  ],
+  "schema_field_count": 368,
+  "created_at": "2026-08-16T03:57:46.652600+00:00"
+}
